@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy for Mac · Zoria</title>
+<meta name="description" content="What Zoria for Mac does with your calls, notes and dictation: everything stays on your Mac.">
+<meta name="theme-color" content="#F2D56A">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../style.css?v=67ffa3c8">
+</head>
+<body>
+<div class="field"><div class="wrap">
+<header>
+<a class="brand" href="../">Zoria</a>
+<nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a></nav>
+</header>
+<h1>Zoria for Mac Privacy Policy</h1>
+</div></div>
+<main class="wrap">
+<p><em>Effective 22 December 2026 · applies to Zoria 1.0 for macOS</em></p>
+<p>Zoria for Mac records calls, voice notes and dictation and turns them into text on your Mac. Nothing you say or type leaves it. The iPhone app has <a href="../privacy/">its own policy</a>.</p>
+<h2>In short</h2>
+<ul><li>Zoria collects no data. There is no account, no analytics, no advertising and no tracking. The App Store privacy label is <strong>Data Not Collected</strong>.</li><li>Recordings and transcripts are files on your Mac, in Zoria's own folder.</li><li>Speech recognition runs on the Mac with the Whisper model.</li><li>The only network request is the download of a speech model. Zoria asks before it starts and shows the size.</li></ul>
+<h2>What stays on your Mac</h2>
+<p><strong>Calls.</strong> When you press Record call, Zoria records two tracks: your microphone, and the sound your Mac plays. The second track holds everything the Mac plays during the call, not only the call itself. No picture of the screen is taken.</p>
+<p><strong>Voice notes and imported files.</strong> Notes you dictate and files you import are stored next to the calls. The original of an imported file is not changed.</p>
+<p><strong>Transcripts.</strong> The text is kept with its recording and is searchable only inside Zoria. If you choose an export folder, a copy of each transcript is saved there as well.</p>
+<p><strong>Dictate anywhere.</strong> While you hold the right Command key, Zoria records the microphone. The audio is deleted once the text is delivered. The last five texts stay on your Mac, so that you can copy the latest ones again from the menu, and a dictation that could not be read is kept with its audio for seven days so that you can retry it.</p>
+<p><strong>A log.</strong> Zoria writes a short technical log on your Mac: times, lengths and errors, never what was said and never a title or a file name. It is not sent anywhere.</p>
+<h2>What Zoria does not do</h2>
+<ul><li>It does not require or offer an account.</li><li>It does not collect usage statistics, crash reports or identifiers, and it contains no third-party analytics or advertising SDK.</li><li>It does not record what you type or read other apps' windows.</li><li>It does not share or sell any data, because it has none.</li></ul>
+<h2>The model download</h2>
+<p>Zoria needs a speech model: Large v3 (3.1 GB) or Large v3 Turbo (1.6 GB). The files are fetched over HTTPS from Hugging Face (huggingface.co), where the WhisperKit models are hosted. Like any download, that request reveals your IP address to their servers; nothing about you or your recordings is sent, and Hugging Face's own privacy policy applies to the request. After the download Zoria works without a connection.</p>
+<h2>Permissions</h2>
+<p><strong>Microphone.</strong> Needed to record your voice.</p>
+<p><strong>System audio recording.</strong> Needed to record the other side of a call. macOS asks the first time you record one.</p>
+<p><strong>Input Monitoring.</strong> Only for Dictate anywhere, which is off until you turn it on. Zoria uses it to notice that the right Command key is held, and that some other key or the mouse was used, so that a shortcut is not taken for a dictation and the text does not land where you no longer are. Which keys you press is not stored.</p>
+<p><strong>Accessibility.</strong> Only for Dictate anywhere, to paste the text into the app you are in. The text goes through the clipboard, and what was on it before is put back. Without this permission the text stays on the clipboard for you to paste.</p>
+<p><strong>The apps on a call.</strong> Zoria can offer to record when a call app starts using the microphone. For that it checks which app is using the microphone. You can turn the offer off in Settings.</p>
+<h2>Recording other people</h2>
+<p>In many places the law asks you to tell people that they are being recorded, or to have their consent. Zoria reminds you before your first call. Telling them is up to you.</p>
+<h2>Children</h2>
+<p>Zoria is not directed at children under 13 and, because it collects no data, it collects none from children.</p>
+<h2>Deleting your data</h2>
+<p>Deleting a recording removes its audio and its transcript. To remove everything, including the settings and the log, quit Zoria, delete the app, then delete its folder: in Finder choose Go, Go to Folder, type <code>~/Library/Containers</code> and delete the folder called Zoria. Transcripts you exported stay where you saved them.</p>
+<h2>Changes to this policy</h2>
+<p>If a future version changes what the app does with data, this page will be updated first, and the App Store privacy label with it.</p>
+<h2>Contact</h2>
+<p>Questions about privacy are welcome through the <a href="../support/">support page</a>.</p>
+</main>
+<footer class="wrap">© 2026 Nikita Storchai</footer>
+</body>
+</html>

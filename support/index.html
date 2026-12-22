@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support · Zoria</title>
 <meta name="description" content="Help with Zoria, the voice notes app that transcribes speech on the device.">
-<meta name="theme-color" content="#14110F">
+<meta name="theme-color" content="#F2D56A">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="stylesheet" href="../style.css?v=fd5200e3">
+<link rel="stylesheet" href="../style.css?v=67ffa3c8">
 </head>
 <body>
-<main>
+<div class="field"><div class="wrap">
 <header>
-<a class="brand" href="../"><img src="../img/icon-180.png" alt="" width="40" height="40">Zoria</a>
+<a class="brand" href="../">Zoria</a>
 <nav><a href="../privacy/">Privacy</a><a href="../support/" aria-current="page">Support</a></nav>
 </header>
 <h1>Zoria Support</h1>
-<p>Zoria is a voice-notes app for iPhone that transcribes speech on the device. This page answers the common questions; for anything else, open an issue on GitHub (link at the bottom).</p>
-<h2>Getting started</h2>
+</div></div>
+<main class="wrap">
+<p>Zoria for iPhone turns voice notes into text on the device; Zoria for Mac does the same with calls and dictation. This page answers the common questions; for anything else, write to me (link at the bottom).</p>
+<h2>Zoria for iPhone</h2>
 <ol><li>Open Zoria and allow the microphone when asked.</li><li>Tap <strong>Start Recording</strong> and speak. The words appear as you talk.</li><li>Tap <strong>Stop</strong>. Review the transcript, keep or change the suggested title, then tap <strong>Save Note</strong>.</li></ol>
-<h2>Questions</h2>
 <h3>Does it need an internet connection?</h3>
 <p>No. Speech recognition, search, playback and Apple Intelligence rewrites all run on the iPhone. The app works the same in airplane mode. The one optional network use is downloading a larger speech model in Settings.</p>
 <h3>Where are my notes stored?</h3>
@@ -32,7 +33,7 @@
 <h3>Can I jump to a sentence in the recording?</h3>
 <p>Yes. On a note that still has its recording, the transcript follows playback: the sentence being played is highlighted, and tapping any sentence plays from there. Editing the transcript by hand removes the timing for that note.</p>
 <h3>How do I translate a note into English?</h3>
-<p>Open the note and tap the translate icon in the top bar. Whisper translates the recording itself on your iPhone, so this works for every language the app recognises, Russian and Ukrainian included. The result appears as a <strong>Translation</strong> tab next to the transcript; remove it from the <strong>More</strong> menu. A note saved without its audio ("Keep audio recordings" off) cannot be translated, and English notes do not offer it.</p>
+<p>Open the note and tap the translate icon in the top bar. Whisper translates the recording itself on your iPhone, so this works for every language the app recognises, Russian and Ukrainian included. The result appears as a <strong>Translation</strong> tab next to the transcript; remove it from the <strong>More</strong> menu. A note saved without its audio (<strong>Keep audio recordings</strong> off) cannot be translated, and English notes do not offer it.</p>
 <h3>Can I write my own Refine instruction?</h3>
 <p>Yes. In the Refine sheet choose <strong>Custom</strong> and describe the result in your own words, for example "turn this into a haiku" or "list only the questions I asked". Apple Intelligence rewrites the transcript the way you describe; what was said stays as it was said. Custom instructions need Apple Intelligence like the other formats.</p>
 <h3>Can I record with the screen locked?</h3>
@@ -45,9 +46,24 @@
 <p>Open the note and use the <strong>More</strong> menu: share the text, export a <code>.txt</code> file, or send the audio recording.</p>
 <h3>How do I delete everything?</h3>
 <p>Delete the app: that removes everything it stored on your iPhone. If you back up your iPhone, a copy stays in the iCloud or computer backup until that backup is deleted or replaced.</p>
+<h2>Zoria for Mac</h2>
+<h3>How do I record a call?</h3>
+<p>Press <strong>Record call</strong> in the menu bar or press Control Option R. Zoria records your microphone and the sound of the Mac as two tracks, so the transcript shows what you said and what they said. Tell the others that you are recording: in many places they have to agree.</p>
+<h3>The other side of the call is missing. Why?</h3>
+<p>macOS did not allow Zoria to record system audio. Open System Settings ▸ Privacy &amp; Security ▸ Screen &amp; System Audio Recording and turn Zoria on under "System Audio Recording Only", then record again.</p>
+<h3>How do I dictate into another app?</h3>
+<p>Turn it on in Settings ▸ Recording, then hold the right Command key, speak, and let go. macOS asks twice: Input Monitoring lets Zoria see the key, Accessibility lets it paste the text. Without the second one the text waits on the clipboard.</p>
+<h3>My dictation did not appear in the app. Where is it?</h3>
+<p>Open the Zoria menu in the menu bar: the latest texts are under <strong>Copy a dictation</strong>. If a part could not be read, <strong>Retry the unfinished dictation</strong> reads it again.</p>
+<h3>Why does it download a model?</h3>
+<p>The speech model is what turns your voice into text on the Mac, and it is too large to ship with the app: 3.1 GB for Large v3, 1.6 GB for Large v3 Turbo. Zoria asks before it downloads one. After that it works offline.</p>
+<h3>Which languages does it understand?</h3>
+<p>Choose them in Settings ▸ Transcription. Two or three give the best result; Zoria finds the language of each part by itself.</p>
+<h3>How do I delete everything?</h3>
+<p>Quit Zoria and delete the app. Then choose Go ▸ Go to Folder in Finder, type <code>~/Library/Containers</code> and delete the folder called Zoria.</p>
 <h2>Contact</h2>
-<p>Bug reports and questions: <a href="https://github.com/OGPhantom/WhisperNotes/issues">https://github.com/OGPhantom/WhisperNotes/issues</a>. Please include the iPhone model, the iOS version and what you expected to happen.</p>
-<footer>© 2026 Nikita Storchai</footer>
+<p>Bug reports and questions: <a href="https://github.com/OGPhantom/zoria-site/issues">https://github.com/OGPhantom/zoria-site/issues</a>. Please include your iPhone or Mac model, the system version and what you expected to happen.</p>
 </main>
+<footer class="wrap">© 2026 Nikita Storchai</footer>
 </body>
 </html>
