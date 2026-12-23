@@ -4,12 +4,12 @@
     "title": "Zoria: Sprache zu Text",
     "description": "Sprachnotizen, Anrufe und Diktate werden auf iPhone und Mac zu Text. Nichts, was du sagst, wird hochgeladen."
   },
-  "header": { "home": "Zoria, zur Startseite", "privacy": "Datenschutz", "support": "Support" },
+  "header": { "home": "Zoria, zur Startseite", "privacy": "Datenschutz", "support": "Support", "language": "Sprache" },
   "store": { "soon": "Bald verfügbar", "where": "App Store, iPhone und Mac", "badge": "Laden im App Store" },
 
   "hero": {
     "h": "Gesagt. / Geschrieben.",
-    "p": "Zoria macht Text aus Sprachnotizen auf dem iPhone und aus Anrufen und Diktaten auf dem Mac. Nichts, was du sagst, wird hochgeladen.",
+    "p": "Zoria macht aus Sprache Text: Sprachnotizen auf dem iPhone, Anrufe und Diktate auf dem Mac. Nichts, was du sagst, wird hochgeladen.",
     "press": "Drück", "what": "Dein Mikrofon bleibt aus", "stop": "Stopp", "again": "Noch mal",
     "pressLabel": "Drücken, um eine Beispielnotiz aufzunehmen", "stopLabel": "Beispiel stoppen", "againLabel": "Von vorn beginnen",
     "sample": "Ein Beispiel. Dein Mikrofon ist aus.",
@@ -67,6 +67,7 @@
   "calls": {
     "h": "Wer was sagt / und wann.",
     "p": "Auf dem Mac nimmt Zoria einen Anruf in zwei Spuren auf: deine Stimme und die andere Seite. Das Transkript zeigt, wer wann gesprochen hat.",
+    "move": "Durch den Anruf spulen",
     "legal": "Sag Bescheid, dass du aufnimmst. In vielen Ländern müssen alle zustimmen.",
     "tabs": ["Both", "Me", "Them"],
     "group": "Wessen Worte zeigen",

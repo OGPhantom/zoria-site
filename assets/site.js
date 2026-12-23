@@ -207,6 +207,10 @@
     arrive(ch, () => { riseUp(key, key.offsetHeight + 30); raws[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1 }); write(raws[0], 900, 500); type($(".ty", docs[0]), 400, 1700); const v = voices[0], c = room(); halt = loop(t => { draw(svg, c, i => v[(v.length * 9 - 1 - i) % v.length] * out(clamp((t - 300) / 500 - i / 60, 0, 1))); return t < 2600; }); });
   })();
 
+  /* the language menu closes on a press outside it or Escape */
+  const menu = $(".lang");
+  if (menu) { addEventListener("pointerdown", e => { if (!menu.contains(e.target)) menu.open = false; }); addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; $("summary", menu).focus(); } }); }
+
   /* -------------------------------------------------------------------------------- 5. calls: one side at a time */
   (() => {
     const ch = $(".calls"), rows = $$("li", ch), list = $("ol", ch), svgs = $$(".two .bars", ch).map(s => [s, heights(s)]), now = $(".now", ch);
@@ -220,17 +224,39 @@
       list.style.minHeight = Math.max(list.offsetHeight, parseFloat(list.style.minHeight) || 0) + "px";
       const was = rows.map(r => r.hidden ? null : r.getBoundingClientRect().top);
       const step = PITCH * (small.matches ? .5 : 1), them = now.offsetLeft, mine = turns.find(([t]) => t.classList.contains("me"))[0].offsetLeft + 16 * step;
-      now.style.transform = i === 1 ? `translateX(${Math.min(mine, innerWidth - 60) - them}px)` : ""; // the sun goes where that voice speaks
+      two.style.removeProperty("--tape"); now.style.transform = i === 1 ? `translateX(${Math.min(mine, innerWidth - 60) - them}px)` : ""; // the sun goes where that voice speaks
       rows.forEach((r, k) => r.classList.toggle("playing", k === (i === 1 ? 1 : 0)));
       ch.dataset.show = i; rows.forEach(r => r.hidden = i ? !r.classList.contains(i === 1 ? "me" : "them") : r.classList.contains("later"));
       if (still.matches) return fade(list);
       rows.forEach((r, k) => { if (r.hidden) return; const d = was[k] === null ? null : was[k] - r.getBoundingClientRect().top;
         r.animate(d === null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 420, easing: RISE }); });
     }
-    addEventListener("resize", () => list.style.minHeight = "");
+    addEventListener("resize", () => { list.style.minHeight = ""; now.style.transform = ""; two.style.removeProperty("--tape"); });
+    /* the sun is the playhead: drag it along the line, press the line, or use the arrows; the words follow */
+    // Left of where it rests the sun walks along the tape; right of it the tape runs faster under it, so the end of the call is at the edge of the screen.
+    const two = $(".two", ch), spoken = rows.filter(r => !r.classList.contains("later")), starts = turns.map(([t]) => t);
+    const tape = () => { const from = starts[0].offsetLeft + 4, rest = now.offsetLeft, edge = innerWidth - (small.matches ? 30 : 60); return { from, rest, edge, by: (from + two.dataset.end * PITCH * (small.matches ? .5 : 1) - rest) / (edge - rest) }; };
+    function seek(x) {
+      const { from, rest, edge, by } = tape(), to = clamp(x, from, edge), at = to <= rest ? to : rest + (to - rest) * by, k = Math.max(0, starts.findLastIndex(s => s.offsetLeft <= at));
+      if (+ch.dataset.show) side(0);
+      now.style.transform = `translateX(${to - rest}px)`; two.style.setProperty("--tape", to - at + "px"); now.setAttribute("aria-valuenow", k + 1); now.setAttribute("aria-valuetext", $("p", spoken[k]).textContent);
+      rows.forEach(r => r.classList.toggle("playing", r === spoken[k]));
+    }
+    let grip = null;
+    two.addEventListener("pointerdown", e => {
+      if (e.target.closest("button") || e.button) return;
+      const held = e.target.closest(".now"); grip = held ? e.clientX - now.getBoundingClientRect().left : 0;
+      two.setPointerCapture(e.pointerId); if (held) now.classList.add("held"); else seek(e.clientX);
+    });
+    two.addEventListener("pointermove", e => { if (grip !== null) { now.classList.add("held"); seek(e.clientX - grip); } });
+    ["pointerup", "pointercancel"].forEach(n => two.addEventListener(n, () => { grip = null; now.classList.remove("held"); }));
+    now.addEventListener("keydown", e => {
+      const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!by) return; e.preventDefault();
+      const k = clamp(+now.getAttribute("aria-valuenow") - 1 + by, 0, spoken.length - 1), t = tape(), at = starts[k].offsetLeft + 6; seek(at <= t.rest ? at : t.rest + (at - t.rest) / t.by);
+    });
     arrive(ch, () => {
       const full = now.offsetLeft;
-      loop(t => { const p = clamp(t / 1600, 0, 1), n = p * 220; svgs.forEach(([s, h]) => draw(s, 220, i => down(s) * h[i] * out(clamp((n - i) / 14, 0, 1)))); return p < 1; });
+      loop(t => { const p = clamp(t / 1600, 0, 1), n = p * 220; svgs.forEach(([s, h]) => draw(s, h.length, i => down(s) * h[i] * out(clamp((n - i) / 14, 0, 1)))); return p < 1 || (svgs.forEach(([s, h]) => draw(s, h.length, i => down(s) * h[i])), false); });
       now.animate([{ transform: `translateX(${-full}px)` }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.3,.2,.3,1)", fill: "backwards" });
     });
   })();

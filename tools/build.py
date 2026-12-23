@@ -131,8 +131,11 @@ def header(T, up="", here=""):
     """`here` is the text page that is open; on a landing it is empty, and the name leads to the landing's own top."""
     t = T["header"]
     link = lambda key: f'<a href="{up}{key}/"' + (' aria-current="page"' if key == here else "") + f">{esc(t[key])}</a>"
+    langs = "" if here else (f'<details class="lang"><summary aria-label="{attr(t["language"])}: {LANGS[T["lang"]]}">{"UA" if T["lang"] == "uk" else T["lang"].upper()}</summary><ul>'
+                             + "".join(f'<li><a href="{up}{"" if l == "en" else l + "/"}{"" if up or l != "en" else "./"}" lang="{l}" hreflang="{l}"'
+                                       + (' aria-current="page"' if l == T["lang"] else "") + f">{name}</a></li>" for l, name in LANGS.items()) + "</ul></details>")
     return (f'<header class="wrap top"><a class="brand" href="{up if here else "./"}" aria-label="{attr(t["home"])}">{SUN}<b>Zoria</b></a>'
-            f'<nav>{link("privacy")}{link("support")}</nav></header>')
+            f'<nav>{link("privacy")}{link("support")}{langs}</nav></header>')
 
 
 def footer(T, up=""):
@@ -258,7 +261,7 @@ def dictate(T):
 
 def calls(T):
     t = T["calls"]
-    me, them, turns = [], [], ""
+    me, them, turns, end = [], [], "", 0
     for k, (at, who, text) in enumerate(t["lines"] * 2):
         if k < len(t["lines"]):
             name = f'<b>{esc(t["tabs"][1 if who == "me" else 2])}</b><time>{at}</time>'
@@ -268,6 +271,7 @@ def calls(T):
         h, _s = voice(re.sub(r"(\w{6,})", r"*\1*", text))
         me += h if who == "me" else [2] * len(h)
         them += h if who == "them" else [2] * len(h)
+        end = len(me) if k < len(t["lines"]) else end
     rows = "".join(f'<li class="{w}{" playing" if i == 0 else ""}"><time>{c}</time><b>{esc(t["tabs"][1 if w == "me" else 2])}</b><p>{esc(x)}</p></li>' for i, (c, w, x) in enumerate(t["lines"]))
     # said later in the call: only one side shown leaves room for them
     rows += "".join(f'<li class="{w} later" hidden><time>{c}</time><b>{esc(t["tabs"][1 if w == "me" else 2])}</b><p>{esc(x)}</p></li>' for c, w, x in t["later"])
@@ -282,7 +286,7 @@ def calls(T):
 <section class="ch calls" id="calls">
   <div class="field butter">
     <div class="wrap"><h2>{broken(t["h"])}</h2></div>
-    <div class="two">{bars(me[:220], 225, "me")}{bars(them[:220], 175, "them", down=True)}{turns}<span class="now">{SUN}</span></div>
+    <div class="two" data-end="{end}">{bars(me[:end + 12], 225, "me")}{bars(them[:end + 12], 175, "them", down=True)}{turns}<span class="now" role="slider" tabindex="0" aria-label="{attr(t["move"])}" aria-valuemin="1" aria-valuemax="{len(t["lines"])}" aria-valuenow="1">{SUN}</span></div>
   </div>
   <div class="wrap under">
     <p class="lead">{esc(t["p"])}</p><p class="lead">{esc(t["legal"])}</p>
@@ -325,7 +329,7 @@ def airplane(T):
 
 def questions(T):
     t = T["questions"]
-    items = "".join(f"<div><h3>{esc(q)}</h3><p>{esc(a)}</p></div>" for q, a in t["list"])
+    items = "".join(f'<details name="questions"{" open" if i == 0 else ""}><summary><h3>{esc(q)}</h3>{SUN}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(t["list"]))
     return f"""
 <section class="ch questions" id="questions">
   <div class="field apricot"><div class="wrap"><h2>{broken(t["h"])}</h2><div class="ask-mark" aria-hidden="true">{HOOK}{SUN}</div></div></div>

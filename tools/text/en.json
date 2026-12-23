@@ -4,12 +4,12 @@
     "title": "Zoria: Voice to Text",
     "description": "Voice notes, calls and dictation, written down on your iPhone and Mac. Nothing you say is uploaded."
   },
-  "header": { "home": "Zoria, home", "privacy": "Privacy", "support": "Support" },
+  "header": { "home": "Zoria, home", "privacy": "Privacy", "support": "Support", "language": "Language" },
   "store": { "soon": "Coming soon", "where": "App Store, iPhone and Mac", "badge": "Download on the App Store" },
 
   "hero": {
     "h": "Say it / and it's written.",
-    "p": "Zoria turns voice notes into text on your iPhone, and calls and dictation into text on your Mac. Nothing you say is uploaded.",
+    "p": "Zoria turns your voice into text: notes on your iPhone, calls and dictation on your Mac. Nothing you say is uploaded.",
     "press": "Press", "what": "Your microphone stays off", "stop": "Stop", "again": "Again",
     "pressLabel": "Press to record a sample note", "stopLabel": "Stop the sample", "againLabel": "Start again",
     "sample": "A sample. Your microphone is off.",
@@ -67,6 +67,7 @@
   "calls": {
     "h": "Who said what, / and when.",
     "p": "On your Mac, Zoria records a call as two tracks: your voice and the other side. The transcript shows who spoke, with times.",
+    "move": "Move through the call",
     "legal": "Tell people you're recording. In many countries, they have to agree.",
     "tabs": ["Both", "Me", "Them"],
     "group": "Whose words to show",

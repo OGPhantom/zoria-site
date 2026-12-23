@@ -33,7 +33,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+html { interpolate-size: allow-keywords; -webkit-text-size-adjust: 100%; background: var(--paper); }
 body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 var(--body)/1.5 var(--text); }
 h1, h2, h3, p, ol { margin: 0; padding: 0; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -89,7 +89,9 @@ h1 span, h2 span { display: block; }
 .brand b { font: 800 28px/1 var(--display); letter-spacing: -.02em; }
 .top nav { display: flex; gap: 8px; }
 .top nav a { display: grid; place-items: center; min-height: 44px; padding: 0 20px; font-size: 16px; font-weight: 700; text-decoration: 2px solid underline transparent; text-underline-offset: 6px; transition: text-decoration-color 160ms var(--press); }
-.top nav { margin-right: -20px; } .top nav a[aria-current] { text-decoration-color: currentColor; }
+.top nav { align-items: center; } .top nav:has(.lang) { margin-right: 0; } .top nav a[aria-current] { text-decoration-color: currentColor; }
+.lang { position: relative; margin-left: 4px; } .lang summary { display: grid; place-items: center; min-width: 56px; min-height: 44px; border: 2px solid var(--ink); border-radius: 22px; font-size: 16px; font-weight: 700; list-style: none; cursor: pointer; } .lang summary::-webkit-details-marker { display: none; } .lang[open] summary { background: var(--ink); color: var(--sheet); }
+.lang ul { position: absolute; right: 0; top: 52px; margin: 0; padding: 8px 0; border: 2px solid var(--ink); border-radius: 4px; background: var(--sheet); list-style: none; } .top nav .lang a { display: block; padding: 0 28px 0 18px; line-height: 44px; }
 @media (hover: hover) { .top nav a:hover { text-decoration-color: currentColor; } .brand:hover .half { transform: scale(1.18); } }
 
 /* -------------------------------------------------------------------------------------------------- 1. hero */
@@ -229,9 +231,12 @@ mark { color: inherit; background: var(--wash); padding: 0 .14em; margin: 0 -.06
 button.turn.them { left: var(--edge); }
 @media (hover: hover) { button.turn:hover b { transform: translateX(5px); } }
 .turn time { font: 800 40px/48px var(--num); } .turn b { position: relative; padding: 0 22px 2px; border: 3px solid var(--ink); border-radius: 0 24px 24px 0; font: 800 28px/40px var(--display); letter-spacing: -.02em; transition: transform 200ms var(--rise); } .turn.me b { background: var(--ink); color: var(--sheet); } .turn.them b { background: var(--pool); }
-.turn { transition: opacity 300ms; } .calls[data-show="1"] .turn.them, .calls[data-show="2"] .turn.me { opacity: .3; }
+.calls[data-show="1"] .turn.them, .calls[data-show="2"] .turn.me { opacity: .3; }
 .now { transition: transform 700ms var(--settle); }
-.now { position: absolute; left: calc(var(--edge) + 27.5%); bottom: 0; }
+.now { position: absolute; left: calc(var(--edge) + 27.5%); bottom: 0; cursor: grab; touch-action: pan-y; } .now.held { cursor: grabbing; transition: none; }
+.two .bars, .turn { translate: var(--tape, 0) 0; transition: translate 700ms var(--settle), opacity 300ms; } .two:has(.held) :is(.bars, .turn) { transition: none; }
+.now::after { content: ""; position: absolute; left: -44px; bottom: -34px; width: 88px; height: 88px; } .now .half { transition: scale 200ms var(--settle); transform-origin: 50% 100%; } .now.held .half { scale: 1.16; }
+.now:focus-visible { outline: 0; } .now:focus-visible .half { outline: 3px solid var(--ink); outline-offset: 4px; }
 .now::before { content: ""; position: absolute; left: -2px; bottom: -150px; height: 278px; width: 4px; background: var(--live); }
 .now .half { --sun: 72px; position: absolute; left: -36px; bottom: 0; }
 .calls .under { row-gap: 40px; } .mac { grid-column: 1 / -1; display: grid; grid-template-columns: 246px 366px minmax(0, 1fr); overflow: clip; font-size: 16px; }
@@ -285,8 +290,13 @@ button.turn.them { left: var(--edge); }
 .ask-mark { --sun: calc(var(--q) * .37); position: absolute; right: calc(var(--edge) + 6%); bottom: 0; width: calc(var(--q) * .72); }
 .ask-mark .half { position: absolute; left: 50%; bottom: 0; margin-left: calc(var(--sun) / -2); }
 .hook { display: block; width: 100%; margin-bottom: calc(var(--sun) / 2 + var(--q) * .06); overflow: visible; } .hook path { fill: none; stroke: var(--ink); stroke-width: 74; }
-.qs { display: grid; gap: clamp(24px, 2.2vw, 32px); padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(72px, 9vw, 128px); }
-.qs div { display: grid; grid-template-columns: 7fr 5fr; column-gap: 72px; align-items: baseline; }
+.qs { padding-top: clamp(20px, 2.4vw, 36px); padding-bottom: clamp(72px, 9vw, 128px); }
+/* the page's own rule once more: the question sounds above its line, the answer is written under it */
+.qs summary { position: relative; display: block; padding: 26px 96px 14px 0; border-bottom: 4px solid var(--ink); overflow: clip; list-style: none; cursor: pointer; } .qs summary::-webkit-details-marker { display: none; }
+.qs summary .half { --sun: 64px; position: absolute; right: 16px; bottom: 0; translate: 0 100%; transition: translate 420ms var(--settle); } .qs [open] summary .half { translate: 0 0; }
+@media (hover: hover) { .qs details:not([open]) summary:hover .half { translate: 0 62%; } }
+.qs details::details-content { height: 0; overflow: clip; transition: height 420ms var(--settle), content-visibility 420ms allow-discrete; } .qs [open]::details-content { height: auto; }
+.qs p { max-width: 34em; padding: 18px 0 30px; font-size: var(--body); }
 .qs h3 { font: 800 var(--title)/1.08 var(--display); letter-spacing: -.02em; }
 
 /* ----------------------------------------------------------------------------------------------- 9. closing */
@@ -344,7 +354,8 @@ button.turn.them { left: var(--edge); }
   .band p { padding-block: .3em .38em; font-size: 50px; line-height: .98; } .band p > span > span { display: block; }
   .airplane { --sw: min(66vw, 260px); } .airplane .field { min-height: 480px; } .cloud { top: 158px; width: 236px; } .cloud + .cloud { top: 148px; right: auto; left: var(--m); width: 84px; }
   .airplane .field > .half { --sun: 76px; left: calc(var(--m) + var(--sw) + 12px); } .same { left: var(--m); top: 164px; }
-  .qs div { grid-template-columns: minmax(0, 1fr); row-gap: 6px; } .questions .field { --q: 212px; }
+  .top nav:has(.lang) > a:first-child { display: none; }
+  .qs summary { padding: 20px 64px 12px 0; } .qs summary .half { --sun: 44px; right: 6px; } .questions .field { --q: 212px; }
   .closing .field { --d: min(86vw, 380px); } .risen { bottom: 44px; }
   .refine .out { order: -1; } .result { font-size: 20px; }
   .dictate .win { order: -1; }
