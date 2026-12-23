@@ -143,6 +143,7 @@
 
   /* ---------------------------------------- 3. refine: the spoken words set behind the line, and rise again */
   (() => {
+    if (!$(".refine")) return; // the Russian and Ukrainian pages have no such chapter
     const ch = $(".refine"), field = $(".field", ch), said = $$(".said .w", ch), results = $$(".result", ch);
     let run = 0;
     const said0 = $(".said", ch), trace = said0.cloneNode(true); trace.classList.add("trace"); trace.setAttribute("aria-hidden", "true"); said0.after(trace); const traces = $$(".w", trace); // where the words were, while they are away

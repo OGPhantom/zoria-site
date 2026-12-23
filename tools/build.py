@@ -3,11 +3,13 @@
 
     python3 tools/build.py [docs folder]    # index.html, privacy/, privacy-mac/, support/, and ?v=<hash> on the CSS and JS
 
-The landing's words are in tools/text/<language>.json, the same keys for every language (English only so far). The
-privacy and support texts come from ../WhisperNotes/docs/*.md. Edit those, never the generated HTML.
+The landing's words are in tools/text/<language>.json, the same keys for every language: index.html is English, the others
+are in ru/, uk/ and de/. Russian and Ukrainian have no "refine" chapter, because Apple Intelligence does not write in them, and
+the German dictation has no "um" to cross out, because the Mac app takes it out of Russian, Ukrainian and English only. The Mac's
+own window stays English: the app is. The privacy and support texts come from ../WhisperNotes/docs/*.md. Edit those, never the generated HTML.
 
 In the texts " / " breaks a headline by hand. In a spoken line *words* are loud, _words_ are quiet and ~words~ are the
-"um" and the false starts that dictation takes out. Every bar on the page comes from those words: a loud word is a tall
+"um" and the doubled words that dictation takes out: only what the app's own SpeechCleaner takes out of that sentence. Every bar on the page comes from those words: a loud word is a tall
 bar, a full stop is a pause (`voice`).
 """
 import hashlib, html, json, math, pathlib, re, sys
@@ -15,6 +17,8 @@ import hashlib, html, json, math, pathlib, re, sys
 SITE = pathlib.Path(__file__).resolve().parent.parent
 DOCS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / "WhisperNotes/docs"
 STORE = "https://apps.apple.com/app/id6840309621"
+HOME = "https://ogphantom.github.io/zoria-site/"
+LANGS = {"en": "English", "ru": "Русский", "uk": "Українська", "de": "Deutsch"}
 OUT = False  # True once Zoria is on sale: Apple's own badge and credit line take the place of the "Coming soon" plate.
 PITCH = 12   # px from one bar to the next, as in assets/site.js
 
@@ -102,8 +106,8 @@ def tabs(labels, name, group, cls=""):
     return f'<div class="tabs {cls}" role="group" aria-label="{attr(group)}" data-tabs="{name}">{b}</div>'
 
 
-def plate(T, up=""):
-    s = T["store"]
+def plate(T):
+    s, up = T["store"], T["up"]
     if OUT:
         return (f'<a class="plate out" href="{STORE}"><img src="{up}img/download-badge.svg" alt="{attr(s["badge"])}" width="176" height="60"></a>')
     return (f'<div class="plate"><img src="{up}img/icon-180.png" alt="" width="76" height="76">'
@@ -124,18 +128,21 @@ HOOK = '<svg class="hook" viewBox="0 0 300 330"><path d="M42 142a108 108 0 1 1 1
 
 
 def header(T, up="", here=""):
+    """`here` is the text page that is open; on a landing it is empty, and the name leads to the landing's own top."""
     t = T["header"]
     link = lambda key: f'<a href="{up}{key}/"' + (' aria-current="page"' if key == here else "") + f">{esc(t[key])}</a>"
-    return (f'<header class="wrap top"><a class="brand" href="{up or "./"}" aria-label="{attr(t["home"])}">{SUN}<b>Zoria</b></a>'
+    return (f'<header class="wrap top"><a class="brand" href="{up if here else "./"}" aria-label="{attr(t["home"])}">{SUN}<b>Zoria</b></a>'
             f'<nav>{link("privacy")}{link("support")}</nav></header>')
 
 
 def footer(T, up=""):
     t = T["footer"]
     credit = f'<p>{esc(t["credit"])}</p>' if OUT else ""
+    langs = "<ul>" + "".join(f'<li><a href="{up}{"" if l == "en" else l + "/"}{"" if up or l != "en" else "./"}" lang="{l}" hreflang="{l}"'
+                             + (' aria-current="page"' if up == T["up"] and l == T["lang"] else "") + f">{name}</a></li>" for l, name in LANGS.items()) + "</ul>"
     return (f'<footer class="wrap foot"><b>Zoria</b><nav><a href="{up}privacy/">{esc(t["privacy"])}</a>'
             f'<a href="{up}privacy-mac/">{esc(t["privacyMac"])}</a><a href="{up}support/">{esc(t["support"])}</a></nav>'
-            f'<span>{esc(t["copy"])}</span>{credit}</footer>')
+            f'<span>{esc(t["copy"])}</span>{langs}{credit}</footer>')
 
 
 # ---------------------------------------------------------------------------------------------------- the chapters
@@ -147,7 +154,7 @@ def hero(T):
     return f"""
 <section class="ch hero" id="hero" data-stop="{attr(t["stop"])}" data-again="{attr(t["again"])}" data-press="{attr(t["press"])}">
   <div class="field butter">
-    {header(T)}
+    {header(T, T["up"])}
     <div class="wrap"><h1>{broken(t["h"])}</h1></div>
     <div class="at">{bars(ridge, 200, "right", start=0)}{bars(ridge, 200, "left", start=0)}{RINGS}
       <button type="button" class="sun" aria-label="{attr(t["pressLabel"])}" data-labels="{attr("|".join([t["pressLabel"], t["stopLabel"], t["againLabel"]]))}">
@@ -198,7 +205,7 @@ def find(T):
                     f' data-hue="{t["cards"][w["card"]]["hue"]}" data-word="{attr(w["word"])}">{esc(w["word"])}</button>' for i, w in enumerate(t["words"]))
     big = lambda s: s[0].upper() + s[1:]
     lines = "".join(f'<p class="hit{" on" if i == 0 else ""}">'
-                    + re.sub(re.escape(w["word"]), lambda m: f"<mark>{m[0]}</mark>", esc(big(w["line"]))) + "</p>" for i, w in enumerate(t["words"]))
+                    + re.sub(re.escape(w["word"]), lambda m: f"<mark>{m[0]}</mark>", esc(big(w["line"])), flags=re.I) + "</p>" for i, w in enumerate(t["words"]))
     return f"""
 <section class="ch find" id="find">
   <div class="field apricot">
@@ -340,7 +347,7 @@ def closing(T):
 
 # ---------------------------------------------------------------------------------------------------------- pages
 
-def page(T, title, description, body, up="", js=True):
+def page(T, title, description, body, up="", js=True, head=""):
     script = f'\n<script defer src="{up}{v("assets/site.js")}"></script>' if js else ""
     cls = '\n<script>document.documentElement.classList.add("js")</script>' if js else ""
     preload = "".join(f'\n<link rel="preload" href="{up}fonts/{f}.woff" as="font" type="font/woff" crossorigin>'
@@ -354,7 +361,7 @@ def page(T, title, description, body, up="", js=True):
 <meta name="description" content="{attr(description)}">
 <meta name="theme-color" content="#F2D56A">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png">
-<link rel="apple-touch-icon" href="{up}img/icon-180.png">{preload}
+<link rel="apple-touch-icon" href="{up}img/icon-180.png">{head}{preload}
 <link rel="stylesheet" href="{up}{v("assets/site.css")}">{script}
 </head>
 <body>
@@ -366,8 +373,12 @@ def page(T, title, description, body, up="", js=True):
 
 def landing(T):
     chapters = [hero, find, refine, dictate, calls, languages, airplane, questions, closing]
+    url = lambda l: HOME + ("" if l == "en" else l + "/")
+    head = f'\n<link rel="canonical" href="{url(T["lang"])}">' + "".join(
+        f'\n<link rel="alternate" hreflang="{l}" href="{url(k)}">' for l, k in [*((l, l) for l in LANGS), ("x-default", "en")])
     return page(T, T["meta"]["title"], T["meta"]["description"],
-                "<main>" + "".join(c(T) for c in chapters) + "\n</main>\n" + footer(T))
+                "<main>" + "".join(c(T) for c in chapters if c is not refine or "refine" in T) + "\n</main>\n" + footer(T, T["up"]),
+                T["up"], head=head)
 
 
 def inline(t):
@@ -424,9 +435,9 @@ def text_page(T, name, title, description):
 
 
 if __name__ == "__main__":
-    T = json.loads((SITE / "tools/text/en.json").read_text(encoding="utf-8"))
-    pages = {
-        "index.html": landing(T),
+    texts = {l: json.loads((SITE / f"tools/text/{l}.json").read_text(encoding="utf-8")) | {"up": "" if l == "en" else "../"} for l in LANGS}
+    T = texts["en"]
+    pages = {("" if l == "en" else l + "/") + "index.html": landing(t) for l, t in texts.items()} | {
         "privacy/index.html": text_page(T, "privacy", "Privacy Policy · Zoria",
                                         "What Zoria does with your recordings and notes: everything stays on your device."),
         "privacy-mac/index.html": text_page(T, "privacy-mac", "Privacy Policy for Mac · Zoria",

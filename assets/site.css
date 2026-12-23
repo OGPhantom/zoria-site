@@ -302,6 +302,7 @@ button.turn.them { left: var(--edge); }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 28px 40px; font-size: 14px; }
 .foot::before { content: ""; flex: 0 0 100%; height: 1px; margin-bottom: 12px; background: var(--divider); }
 .foot b { font: 800 20px/1 var(--display); } .foot nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin-right: auto; } .foot nav a { padding: 12px 0; } .foot p { flex: 0 0 100%; }
+.foot ul { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; } .foot li a { display: block; padding: 12px 0; } .foot li [aria-current] { text-decoration: none; font-weight: 700; }
 .low { min-height: 280px; } .low h1 { padding: 40px 0 56px; font-size: var(--h2); }
 .corner { --sun: 144px; position: absolute; right: var(--edge); bottom: 0; }
 .legal { max-width: 888px; margin-left: max(0px, calc((100vw - 1440px) / 2)); padding-block: 48px 72px; }

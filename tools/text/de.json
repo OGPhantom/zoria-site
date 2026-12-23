@@ -1,0 +1,135 @@
+{
+  "lang": "de",
+  "meta": {
+    "title": "Zoria: Sprache zu Text",
+    "description": "Sprachnotizen, Anrufe und Diktate werden auf iPhone und Mac zu Text. Nichts, was du sagst, wird hochgeladen."
+  },
+  "header": { "home": "Zoria, zur Startseite", "privacy": "Datenschutz", "support": "Support" },
+  "store": { "soon": "Bald verfügbar", "where": "App Store, iPhone und Mac", "badge": "Laden im App Store" },
+
+  "hero": {
+    "h": "Gesagt. / Geschrieben.",
+    "p": "Zoria macht Text aus Sprachnotizen auf dem iPhone und aus Anrufen und Diktaten auf dem Mac. Nichts, was du sagst, wird hochgeladen.",
+    "press": "Drück", "what": "Dein Mikrofon bleibt aus", "stop": "Stopp", "again": "Noch mal",
+    "pressLabel": "Drücken, um eine Beispielnotiz aufzunehmen", "stopLabel": "Beispiel stoppen", "againLabel": "Von vorn beginnen",
+    "sample": "Ein Beispiel. Dein Mikrofon ist aus.",
+    "title": "Hochzeitsrede",
+    "note": "_Eine_ *Idee* _für die_ *Hochzeitsrede.* Anfangen _mit dem_ *Tag,* _an dem_ wir uns _im_ *Zug* kennengelernt _haben._ _Sie ist_ *eingeschlafen,* _und wir_ beide _haben die_ *Station* *verpasst.*",
+    "done": "Die Notiz ist geschrieben."
+  },
+
+  "find": {
+    "h": "Ein Wort / genügt.",
+    "p": "Die Suche läuft beim Tippen durch Titel, Transkripte und umgeschriebene Notizen. Tipp auf einen Satz, und die Aufnahme spielt ab dort.",
+    "group": "Ein Wort, an das du dich erinnerst",
+    "clock": "9:41", "note": "Notiz", "transcript": "Transkript",
+    "cards": [
+      { "hue": "sky", "time": "0:25", "title": "E-Mail zur Heizung", "text": "Okay, E-Mail an Herrn Weber. Im Schlafzimmer ist es seit Sonntag kalt, die Heizung wird nur oben warm." },
+      { "hue": "apricot", "time": "0:17", "title": "Hochzeitsrede", "text": "Eine Idee für die Hochzeitsrede. Anfangen mit dem Tag, an dem wir uns im Zug kennengelernt haben. Sie ist eingeschlafen." },
+      { "hue": "pool", "time": "0:21", "title": "Omas Kuchen", "text": "200 g Mehl, 100 g Butter, 80 g Zucker, 2 Eier, 1 kg kleine blaue Pflaumen. Zimt, erst ganz am Ende." },
+      { "hue": "butter", "time": "0:14", "title": "Erste Szene", "text": "Die Geschichte beginnt am Fähranleger, um fünf Uhr morgens. Niemand da, nur ein Hund, der wohl den Fahrplan kennt." }
+    ],
+    "words": [
+      { "word": "Zug", "card": 1, "at": 0.44, "saved": "23. Dezember um 7:49", "now": "0:06", "before": "Eine Idee für die Hochzeitsrede.",
+        "line": "Anfangen mit dem Tag, an dem wir uns im Zug kennengelernt haben.", "after": "Sie ist eingeschlafen, und wir beide haben die Station verpasst." },
+      { "word": "Heizung", "card": 0, "at": 0.58, "saved": "23. Dezember um 5:48", "now": "0:09", "before": "Okay, E-Mail an Herrn Weber. Im Schlafzimmer ist es seit Sonntag kalt,",
+        "line": "die Heizung wird nur oben warm.", "after": "Kann jemand am Donnerstag oder Freitag kommen?" },
+      { "word": "Fähre", "card": 3, "at": 0.8, "saved": "22. Dezember um 6:12", "now": "0:11", "before": "Die Geschichte beginnt am Fähranleger, um fünf Uhr morgens. Niemand da, nur ein Hund, der wohl den Fahrplan kennt.",
+        "line": "Die Fähre kommt zu spät, und den Hund wundert das nicht.", "after": "" }
+    ]
+  },
+
+  "refine": {
+    "h": "Vom Gerede / zur E-Mail.",
+    "p": "Rede, wie es kommt. Auf dem iPhone macht Apple Intelligence aus der Notiz eine E-Mail, eine Liste oder eine Zusammenfassung. Deine eigenen Worte bleiben immer erhalten.",
+    "said": "_Okay,_ *E-Mail* _an_ Herrn Weber. _Im_ Schlafzimmer _ist es seit_ *Sonntag* *kalt,* _die_ Heizung _wird nur_ oben _warm._ _Kann jemand am_ Donnerstag _oder_ *Freitag* _kommen?_ _Und, ach ja, danke, dass er die_ *Tür* _repariert hat._",
+    "tabs": ["E-Mail", "Liste", "Kurz"],
+    "group": "Notiz umschreiben als",
+    "results": [
+      ["Sehr geehrter Herr Weber,", "im Schlafzimmer ist es seit Sonntag kalt: Die Heizung wird nur oben warm. Könnte am Donnerstag oder Freitag jemand kommen?", "Und vielen Dank, dass Sie die Tür repariert haben.", "Mit freundlichen Grüßen"],
+      ["• Schlafzimmer seit Sonntag kalt", "• Heizung nur oben warm", "• Jemand soll Donnerstag oder Freitag kommen", "• Herrn Weber für die Tür danken"],
+      ["Im Schlafzimmer ist es seit Sonntag kalt, die Heizung wird nur oben warm. Herr Weber soll am Donnerstag oder Freitag jemanden schicken, und für die reparierte Tür hat er ein Danke verdient."]
+    ]
+  },
+
+  "dictate": {
+    "h": "Taste halten / und reden.",
+    "p": "Halte auf dem Mac die rechte Command-Taste, sprich, lass los. Der Text steht in der App, in der du gerade bist.",
+    "key": "command", "hold": "Halten", "keep": "Weiter halten", "go": "Loslassen", "listening": "Listening",
+    "keyLabel": "Halten, um ein Beispiel zu diktieren",
+    "samples": [
+      { "app": "Nachricht", "to": "An: Mia", "said": "_Ich komme_ *zehn* Minuten *später.* _Kannst du_ mir _was zum_ *Mittag* _bestellen?_", "typed": "Ich komme zehn Minuten später. Kannst du mir was zum Mittag bestellen?" },
+      { "app": "E-Mail", "to": "Betreff: Der Vertrag", "said": "_Der_ *Vertrag* _sieht_ gut _aus._ _Ich_ unterschreibe _ihn am_ *Montag.*", "typed": "Der Vertrag sieht gut aus. Ich unterschreibe ihn am Montag." },
+      { "app": "Dokument", "to": "Kapitel zwei", "said": "_Es_ beginnt _mit_ *Regen.* _Und_ niemand _hat einen_ *Schirm.*", "typed": "Es beginnt mit Regen. Und niemand hat einen Schirm." }
+    ]
+  },
+
+  "calls": {
+    "h": "Wer was sagt / und wann.",
+    "p": "Auf dem Mac nimmt Zoria einen Anruf in zwei Spuren auf: deine Stimme und die andere Seite. Das Transkript zeigt, wer wann gesprochen hat.",
+    "legal": "Sag Bescheid, dass du aufnimmst. In vielen Ländern müssen alle zustimmen.",
+    "tabs": ["Both", "Me", "Them"],
+    "group": "Wessen Worte zeigen",
+    "title": "Küchenumbau", "meta": "Yesterday at 11:00 · 22:41 · German",
+    "window": {
+      "nav": [["All recordings", "6"], ["Calls", "4"], ["Voice notes", "1"], ["Imported", "1"]],
+      "new": "New call", "mic": "iMac Microphone", "system": "System audio", "record": "Record call",
+      "head": "Calls", "search": "Search calls",
+      "list": [["butter", "Küchenumbau", "Yesterday, 11:00", "22:41"], ["pool", "Wochenrunde", "21 Dec", "31:05"], ["apricot", "Interview mit der Imkerin", "20 Dec", "58:40"], ["pool", "Versicherung", "19 Dec", "6:12"]]
+    },
+    "lines": [
+      ["0:04", "them", "Der Grundriss passt, aber die Spüle muss wegen der Rohre am Fenster bleiben."],
+      ["0:14", "me", "Kein Problem. Mir ist wichtig, dass wir dort ab Mitte März kochen können."],
+      ["0:21", "them", "Dann bestellen wir die Arbeitsplatte diese Woche. Stein dauert fünf Wochen, Eiche zwei."],
+      ["0:30", "me", "Eiche, bitte. Schicken Sie mir heute die Zeichnung mit den Maßen?"],
+      ["0:50", "them", "Die haben Sie bis sechs."]
+    ],
+    "later": [
+      ["0:56", "me", "Perfekt. Und wer nimmt die alte Arbeitsplatte mit?"],
+      ["1:02", "them", "Wir, am selben Tag, an dem die neue kommt."],
+      ["1:09", "me", "Gut. Dann räume ich die Küche am Abend vorher aus."]
+    ]
+  },
+
+  "languages": {
+    "h": "Misch deine / Sprachen.",
+    "p": "Wähl die aus, die du sprichst, und Zoria hört, welche es gerade ist. 99 Sprachen auf dem iPhone und 23 auf dem Mac. Auf dem iPhone lässt sich jede Aufnahme ins Englische übersetzen.",
+    "tabs": ["Wie gesagt", "Auf Englisch"],
+    "group": "Notiz zeigen",
+    "lines": [
+      { "hue": "sky", "lang": "de", "said": "Das Brot / ist alle.", "english": "We're out / of bread." },
+      { "hue": "apricot", "lang": "en", "said": "Call mum / about Sunday.", "english": "Call mum / about Sunday." },
+      { "hue": "pool", "lang": "uk", "said": "І купи / їй квіти.", "english": "And buy / her flowers." }
+    ]
+  },
+
+  "airplane": {
+    "h": "Jetzt schalte / das Internet aus.",
+    "switch": "Flugmodus", "label": "Flug- / modus",
+    "same": "Alles / wie vorher.",
+    "p": "Das Sprachmodell läuft auf deinem iPhone und auf deinem Mac, nicht auf einem Server. Kein Konto, keine Analyse, kein Tracking.",
+    "note": "Omas *Pflaumenkuchen.* _Zweihundert Gramm_ *Mehl,* _hundert_ Butter, _achtzig_ Zucker, _zwei_ *Eier* _und ein Kilo_ *Pflaumen,* _die_ kleinen _blauen._ Vierzig *Minuten* _bei hundertachtzig_ Grad. _Und_ *Zimt* _erst ganz am_ *Ende.*"
+  },
+
+  "questions": {
+    "h": "Noch / Fragen?",
+    "list": [
+      ["Kann ich das Telefon sperren?", "Ja. Die Aufnahme läuft weiter, mit dem Timer auf dem Sperrbildschirm."],
+      ["Und alte Aufnahmen?", "Auf dem iPhone importieren, auf dem Mac ins Fenster ziehen: Audio und Video."],
+      ["Wie bekomme ich den Text heraus?", "Teilen oder als reinen Text exportieren. Der Mac schreibt auch Markdown und SRT-Untertitel."],
+      ["Welche iPhones können umschreiben?", "iPhone 15 Pro, 15 Pro Max und jedes iPhone 16 oder neuer. Auf Russisch, Ukrainisch und Polnisch geht es noch nicht."],
+      ["Lädt es etwas herunter?", "Die Mac-App ja, einmal, und sie fragt vorher: ein Sprachmodell mit 1,6 oder 3,1 GB. Die iPhone-App läuft sofort, ein größeres Modell ist freiwillig."],
+      ["Liest die Mac-App mit?", "Sie merkt, dass eine andere Taste gedrückt wurde, und speichert nichts davon, was du tippst. Das Diktat ist aus, bis du es einschaltest."]
+    ]
+  },
+
+  "closing": {
+    "h": "Na los, / sag’s.",
+    "p": "Für iPhone mit iOS 26 und Mac mit Apple-Chip und macOS 26. Die Mac-App ist auf Englisch."
+  },
+
+  "footer": {
+    "privacy": "Datenschutz: iPhone", "privacyMac": "Datenschutz: Mac", "support": "Support", "copy": "© 2026 Nikita Storchai",
+    "credit": "Apple, the Apple logo, iPhone and Mac are trademarks of Apple Inc. App Store is a service mark of Apple Inc."
+  }
+}

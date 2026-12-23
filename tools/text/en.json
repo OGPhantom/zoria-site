@@ -54,13 +54,13 @@
 
   "dictate": {
     "h": "Hold one key / and talk.",
-    "p": "On your Mac, hold the right Command key, speak, let go. The text is typed into the app you are in, without the “um” and the false starts.",
+    "p": "On your Mac, hold the right Command key, speak, let go. The text is typed into the app you are in, without the “um” and the “I, I”.",
     "key": "command", "hold": "Hold", "keep": "Keep holding", "go": "Let go", "listening": "Listening",
     "keyLabel": "Hold to dictate a sample",
     "samples": [
-      { "app": "Message", "to": "To: Mia", "said": "~Um,~ ~I'll~ ~be,~ I'll _be_ *ten* minutes *late.* ~Could~ ~you,~ _could you_ order _me_ *lunch?*", "typed": "I'll be ten minutes late. Could you order me lunch?" },
-      { "app": "Email", "to": "Subject: The contract", "said": "~The,~ ~um,~ _the_ *contract* _looks_ good. ~I'll~ ~sign~ ~it,~ _I'll_ sign _it on_ *Monday.*", "typed": "The contract looks good. I'll sign it on Monday." },
-      { "app": "Document", "to": "Chapter two", "said": "~It~ ~starts,~ _it_ starts _with the_ *rain.* ~And,~ ~um,~ _and_ nobody _has an_ *umbrella.*", "typed": "It starts with the rain. And nobody has an umbrella." }
+      { "app": "Message", "to": "To: Mia", "said": "~Um,~ ~I'm,~ I'm *ten* minutes *late.* _Could you_ ~um~ order _me_ *lunch?*", "typed": "I'm ten minutes late. Could you order me lunch?" },
+      { "app": "Email", "to": "Subject: The contract", "said": "~The,~ ~um,~ _the_ *contract* _looks_ good. ~I,~ _I will_ sign _it on_ *Monday.*", "typed": "The contract looks good. I will sign it on Monday." },
+      { "app": "Document", "to": "Chapter two", "said": "~Um,~ _it_ starts _with the_ *rain.* ~And,~ ~uh,~ _and_ nobody _has an_ *umbrella.*", "typed": "It starts with the rain. And nobody has an umbrella." }
     ]
   },
 
