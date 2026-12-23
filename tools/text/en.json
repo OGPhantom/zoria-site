@@ -55,7 +55,7 @@
   "dictate": {
     "h": "Hold one key / and talk.",
     "p": "On your Mac, hold the right Command key, speak, let go. The text is typed into the app you are in, without the “um” and the false starts.",
-    "key": "command", "hold": "Hold", "keep": "Keep holding", "listening": "Listening",
+    "key": "command", "hold": "Hold", "keep": "Keep holding", "go": "Let go", "listening": "Listening",
     "keyLabel": "Hold to dictate a sample",
     "samples": [
       { "app": "Message", "to": "To: Mia", "said": "~Um,~ ~I'll~ ~be,~ I'll _be_ *ten* minutes *late.* ~Could~ ~you,~ _could you_ order _me a_ *soup?*", "typed": "I'll be ten minutes late. Could you order me a soup?" },

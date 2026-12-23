@@ -236,7 +236,7 @@ def dictate(T):
     <h2>{broken(t["h"])}</h2>
     <div class="raws">{said}</div>
     <div class="desk">{bars(list(reversed(voice(t["samples"][0]["said"])[0])), 150, "left")}
-      <button type="button" class="key" aria-label="{attr(t["keyLabel"])}">{COMMAND}<span class="cue" data-hold="{attr(t["hold"])}" data-keep="{attr(t["keep"])}">{esc(t["hold"])}</span><b>{esc(t["key"])}</b></button>
+      <button type="button" class="key" aria-label="{attr(t["keyLabel"])}">{COMMAND}<span class="cue" data-hold="{attr(t["hold"])}" data-keep="{attr(t["keep"])}" data-go="{attr(t["go"])}">{esc(t["hold"])}</span><b>{esc(t["key"])}</b></button>
       <div class="pill" aria-hidden="true">{SUN}<b>{esc(t["listening"])}</b><span class="lv">{"<i></i>" * 9}</span></div></div>
   </div></div>
   <div class="wrap under">

@@ -45,6 +45,13 @@
       { duration: 160, delay: delay + span * i / w.length, easing: WRITE, fill: "backwards" }); });
     $$("mark", el).forEach(m => m.animate([{ backgroundColor: "transparent" }, {}], { duration: 250, delay: delay + span, easing: FADE, fill: "backwards" }));
   }
+  /** The same, with the caret walking in front of the words. */
+  function type(ty, span, delay) {
+    write(ty, span, delay); if (still.matches) return;
+    const caret = ty.nextElementSibling, end = caret.getBoundingClientRect(), w = words(ty).map(s => s.getBoundingClientRect()), all = delay + span;
+    const to = (x, r) => `translate(${x - end.left}px, ${r.top - w[w.length - 1].top}px)`;
+    caret.animate([{ transform: to(w[0].left, w[0]), easing: "steps(1, end)" }, ...w.slice(0, -1).map((r, i) => ({ transform: to(r.right + 2, r), offset: (delay + span * i / w.length) / all, easing: "steps(1, end)" })), { transform: "none" }], { duration: all });
+  }
   const fade = el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: FADE });
   const riseUp = (el, by, delay = 0) => el.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], { duration: 1000, delay, easing: RISE, fill: "backwards" });
   /** Hides a chapter that is still under the fold and calls `enter` when it comes on screen. With Reduce Motion it is simply there. */
@@ -182,15 +189,15 @@
       only(raws, cur); only(docs, cur); $(".ty", docs[cur]).style.display = "none"; say(-1);
       const v = voices[cur];
       if (still.matches) { say(1e4); if (auto) release(); return; }
-      halt = loop(t => { n = t / BAR; show(n < v.length ? v : v.concat(Array(Math.ceil(n - v.length) + 1).fill(4)), n); say(n); if (auto && n > v.length + 3) { release(); return false; } });
+      halt = loop(t => { n = t / BAR; show(n < v.length ? v : v.concat(Array(Math.ceil(n - v.length) + 1).fill(4)), n); say(n); if (n > v.length + 1) cue.textContent = cue.dataset.go; if (auto && n > v.length + 3) { release(); return false; } });
     }
     function release() {
       if (!holding) return; holding = false; key.classList.remove("down"); halt();
       const short = performance.now() - t0 < 350 && !auto;
-      ch.classList.remove("holding");
+      ch.classList.remove("holding"); cue.textContent = cue.dataset.hold;
       const ty = $(".ty", docs[cur]); ty.style.display = "";
       if (short) { cur = (cur + voices.length - 1) % voices.length; only(raws, cur); only(docs, cur); cue.textContent = cue.dataset.keep; cue.classList.add("wait"); setTimeout(() => { cue.textContent = cue.dataset.hold; cue.classList.remove("wait"); }, 1400); return rest(); }
-      write(ty, 400, 200);
+      type(ty, 400, 200);
       if (still.matches) return rest();
       const v = voices[cur], c = room(); halt = loop(t => { const p = out(clamp(t / 600, 0, 1)); draw(svg, c, i => p * v[(v.length * 9 - 1 - i) % v.length] + (1 - p) * (v[Math.floor(n) - 1 - i] ?? 0)); return t < 600; });
     }
@@ -205,7 +212,7 @@
     addEventListener("blur", () => { if (!auto) release(); });
     watch($(".field", ch), s => { seen = s; if (!s) release(); });
     rest(); addEventListener("resize", () => { if (!holding) rest(); });
-    arrive(ch, () => { riseUp(key, key.offsetHeight + 30); raws[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1 }); write(raws[0], 900, 500); write($(".ty", docs[0]), 400, 1700); const v = voices[0], c = room(); halt = loop(t => { draw(svg, c, i => v[(v.length * 9 - 1 - i) % v.length] * out(clamp((t - 300) / 500 - i / 60, 0, 1))); return t < 2600; }); });
+    arrive(ch, () => { riseUp(key, key.offsetHeight + 30); raws[0].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1 }); write(raws[0], 900, 500); type($(".ty", docs[0]), 400, 1700); const v = voices[0], c = room(); halt = loop(t => { draw(svg, c, i => v[(v.length * 9 - 1 - i) % v.length] * out(clamp((t - 300) / 500 - i / 60, 0, 1))); return t < 2600; }); });
   })();
 
   /* -------------------------------------------------------------------------------- 5. calls: one side at a time */
