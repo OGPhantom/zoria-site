@@ -196,6 +196,7 @@ mark { color: inherit; background: var(--wash); padding: 0 .14em .06em; margin: 
 .raws { display: grid; width: min(62%, 800px); margin-top: clamp(24px, 3vw, 44px); }
 .raw { grid-area: 1 / 1; visibility: hidden; font: 700 clamp(24px, 2.9vw, 42px)/1.22 var(--text); letter-spacing: -.01em; }
 .raw.on { visibility: visible; }
+.nb { white-space: nowrap; }
 .um { position: relative; font-weight: 400; }
 .um:has(+ .um)::after { right: -.3em; }
 .um::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: .66em; height: 3px; background: var(--ink); transform-origin: 0 50%; }
@@ -331,23 +332,24 @@ mark { color: inherit; background: var(--wash); padding: 0 .14em .06em; margin: 
   .phone { --pw: 252px; right: -56px; top: 216px; padding: 8px; }
   .track .head::before { height: 104px; } .track .head .half, .now .half, .airplane .track > .half { --sun: 48px; left: -24px; }
 
-  .pill { right: calc(var(--key) + 14px); bottom: 112px; padding: 0 16px; } .pill b { display: none; }
+  .pill { right: calc(var(--key) + 14px); bottom: 112px; padding: 0 16px; } .pill b, .lv i:nth-child(n+7) { display: none; }
   .dictate { --key: 212px; } .dictate .field { min-height: 560px; } .raws { width: 100%; } .cue.wait { font-size: calc(var(--key) * .12); }
   .win { min-height: 252px; padding-inline: 20px; }
-  .two { --shift: -231px; } .two .bars { left: calc(3px + var(--shift)); } .now { left: 96px; }
+  .two { --shift: -231px; } .two .bars { left: calc(3px + var(--shift)); } .now { left: 128px; }
   .calls { --below: 108px; } .calls .field { min-height: 520px; } .now::before { bottom: -90px; height: 196px; }
   .turn { --tx: .5; }
   .calls ol { padding-inline: 6px; } .calls li { grid-template-columns: 52px 1fr; row-gap: 4px; } .calls li p { grid-column: 1 / 3; }
   .band p { padding-block: .3em .38em; font-size: 50px; line-height: .98; } .band p > span > span { display: block; }
   .airplane .field { min-height: 520px; } .airplane { --mast: 236px; } .mast { left: calc(100vw - 72px); } .mast .rings { --ring: 64px; }
-  .switch { left: 126px; } .airplane .track { left: 116px; } .airplane .track .bars { left: -54px; } .airplane .track > .half { left: -50px; }
+  .switch { --sw: 178px; left: 118px; } .airplane .track { left: 108px; } .airplane .track .bars { left: -54px; } .airplane .track > .half { left: -50px; }
   .qs div { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
-  .turn time { font-size: 22px; } .turn b { display: none; }
+  .turn time { display: none; }
   .closing .field { min-height: 460px; }
   .corner { --sun: 88px; } .low { min-height: 220px; } .low h1 { padding: 16px 0 60px; }
 }
 
-html:not(.js) .note { grid-area: auto; visibility: visible; opacity: 1; } html:not(.js) :is(.sample, .face, .tabs, .cue) { display: none; } html:not(.js) .find .tabs { display: none; }
+/* Without JavaScript every chapter shows its finished state. */
+html:not(.js) .note { grid-area: auto; margin-top: 32px; visibility: visible; opacity: 1; } html:not(.js) .phone .open.on { transform: none; } html:not(.js) :is(.track .head, .same) { display: none; } html:not(.js) :is(.sample, .face, .tabs, .cue) { display: none; } html:not(.js) .find .tabs { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }

@@ -34,8 +34,8 @@
         "line": "Start with the day we met on the train.", "after": "She fell asleep, and we both missed our stop. Then the letter she wrote me from Lisbon. And only after that, the toast." },
       { "word": "radiator", "card": 0, "at": 0.58, "saved": "December 23 at 5:48 AM", "now": "0:09", "before": "Okay, email to Mr Weber about the heating. So it has been cold in the bedroom since Sunday,",
         "line": "the radiator only gets warm at the top.", "after": "I already let the air out twice, that did not help." },
-      { "word": "ferry", "card": 3, "at": 0.26, "saved": "December 22 at 6:12 AM", "now": "0:02", "before": "",
-        "line": "The story opens at a ferry stop at five in the morning.", "after": "Nobody is there except a dog that seems to know the timetable. The ferry is late, and the dog is not surprised." }
+      { "word": "ferry", "card": 3, "at": 0.8, "saved": "December 22 at 6:12 AM", "now": "0:11", "before": "The story opens at a ferry stop at five in the morning. Nobody is there except a dog that seems to know the timetable.",
+        "line": "The ferry is late, and the dog is not surprised.", "after": "" }
     ]
   },
 

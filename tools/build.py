@@ -79,11 +79,12 @@ def spoken(t, cls="w"):
 def timed(t):
     """A text whose words know the bar they are said at."""
     _, starts = voice(t)
-    out, words = "", parse(t)
-    for k, ((word, level), s) in enumerate(zip(words, starts)):
+    out, inside = "", False
+    for k, ((word, level), s) in enumerate(zip(parse(t), starts)):
         # the words of one false start stay on one line, so that one stroke crosses them out
-        gap = "" if k == 0 else "\u00a0" if level == 3 and words[k - 1][1] == 3 and words[k - 1][0][-1] != "." else " "
-        out += f'{gap}<span class="t{" um" if level == 3 else ""}" data-b="{s}">{esc(word)}</span>'
+        out += ("</span>" if inside and level != 3 else "") + (" " if k else "") + ('<span class="nb">' if level == 3 and not inside else "")
+        inside = level == 3
+        out += f'<span class="t{" um" if inside else ""}" data-b="{s}">{esc(word)}</span>'
     return out
 
 
