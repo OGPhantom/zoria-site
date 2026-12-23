@@ -187,7 +187,7 @@ mark { color: inherit; background: var(--wash); padding: 0 .14em; margin: 0 -.06
 .dictate { --key: max(168px, min(32vw, 460px, 54svh)); }
 .dictate .field > .wrap { position: static; }
 .desk { position: absolute; right: var(--edge); bottom: 0; width: 0; }
-.key { position: absolute; right: 0; bottom: 0; width: var(--key); height: var(--key); border: 3px solid var(--ink); border-bottom-width: 25px; border-radius: calc(var(--key) * .13); background: var(--sheet); transition: transform 120ms var(--press); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.key { position: absolute; right: 0; bottom: 0; width: var(--key); height: var(--key); border: 3px solid var(--ink); border-bottom-width: 25px; border-radius: calc(var(--key) * .13); background: var(--sheet); transition: transform 120ms var(--press); touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .key.down { transform: translateY(24px); }
 .key b { position: absolute; left: 0; right: 0; bottom: 9%; font: 400 calc(var(--key) * .125)/1 var(--text); }
 .cmd { position: absolute; right: 13%; top: 13%; width: 25%; height: 25%; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
@@ -350,7 +350,7 @@ button.turn.them { left: var(--edge); }
 }
 
 /* Without JavaScript every chapter shows its finished state. */
-html:not(.js) .note { grid-area: auto; margin-top: 32px; visibility: visible; opacity: 1; } html:not(.js) .phone .open.on { transform: none; } html:not(.js) :is(.sample, .face, .tabs, .cue) { display: none; } html:not(.js) .find .tabs { display: none; }
+html:not(.js) .note { grid-area: auto; margin-top: 32px; visibility: visible; opacity: 1; } html:not(.js) .phone .open.on { transform: none; } html:not(.js) :is(.sample, .face, .tabs, .cue) { display: none; } html:not(.js) .find .tabs { display: flex; } html:not(.js) .find .tabs button[aria-pressed="false"] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
