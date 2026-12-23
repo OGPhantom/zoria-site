@@ -113,8 +113,8 @@
       ["What about old recordings?", "Import them on the iPhone, or drop audio and video on the Mac."],
       ["How do I get the text out?", "Share it, or export plain text. The Mac also writes Markdown and SRT subtitles."],
       ["Which iPhones can rewrite a note?", "iPhone 15 Pro, 15 Pro Max, any iPhone 16 or later. Not in Russian, Ukrainian or Polish yet."],
-      ["Does it download anything?", "The Mac app does, once, and asks first: a speech model of 1.6 or 3.1 GB."],
-      ["Does the Mac app see what I type?", "It stores none of it. Dictation is off until you turn it on."]
+      ["Does it download anything?", "The Mac app does, once, and asks first: a speech model of 1.6 or 3.1 GB. The iPhone app works as it is; a larger model is optional."],
+      ["Does the Mac app see what I type?", "It notices that another key was pressed and stores nothing of what you type. Dictation is off until you turn it on."]
     ]
   },
 
