@@ -206,7 +206,7 @@ def find(T):
       <div class="tabs big" role="group" aria-label="{attr(t["group"])}">{words}</div>
       {phone(T)}</div>
   </div>
-  <div class="wrap under"><div class="hits" aria-live="polite">{lines}</div><p class="lead">{esc(t["p"])}</p></div>
+  <div class="wrap under"><p class="lead">{esc(t["p"])}</p><div class="hits" aria-live="polite">{lines}</div></div>
 </section>"""
 
 
@@ -262,6 +262,8 @@ def calls(T):
         me += h if who == "me" else [2] * len(h)
         them += h if who == "them" else [2] * len(h)
     rows = "".join(f'<li class="{w}{" playing" if i == 0 else ""}"><time>{c}</time><b>{esc(t["tabs"][1 if w == "me" else 2])}</b><p>{esc(x)}</p></li>' for i, (c, w, x) in enumerate(t["lines"]))
+    # said later in the call: only one side shown leaves room for them
+    rows += "".join(f'<li class="{w} later" hidden><time>{c}</time><b>{esc(t["tabs"][1 if w == "me" else 2])}</b><p>{esc(x)}</p></li>' for c, w, x in t["later"])
     w = t["window"]
     nav = "".join(f'<p{" class=on" if i == 1 else ""}>{esc(a)}<b>{b}</b></p>' for i, (a, b) in enumerate(w["nav"]))
     items = "".join(f'<div class="item{" on" if i == 0 else ""}"><span class="tile {hue}">{SUN}</span><p><b>{esc(name)}</b>{esc(when)}</p><time>{length}</time></div>'

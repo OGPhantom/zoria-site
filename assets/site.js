@@ -124,7 +124,7 @@
     async function pick(b, i, letters = 45) {
       const mine = ++run;
       const w = b.dataset.word, card = +b.dataset.card;
-      if (still.matches) { typed.textContent = w; ch.classList.add("searching"); field.className = "field " + b.dataset.hue; only(hits, i); only(opens, i); fade(hits[i]); return; }
+      if (still.matches) { typed.textContent = w; ch.classList.add("searching"); field.className = "field " + b.dataset.hue; only(hits, i); only(opens, i); return; }
       hits.forEach(h => h.classList.remove("on"));
       cards.forEach(c => c.hidden = false); phone.classList.remove("opened"); typed.textContent = ""; await wait(260); if (mine !== run) return;
       for (let k = 1; k <= w.length; k++) { typed.textContent = w.slice(0, k); await wait(letters); if (mine !== run) return; }
@@ -133,7 +133,7 @@
       const now = cards[card].getBoundingClientRect(), old = was.get(cards[card]);
       cards[card].animate(old ? [{ transform: `translate(${old.left - now.left}px,${old.top - now.top}px)` }, { transform: "none" }] : [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: RISE });
       field.className = "field " + b.dataset.hue;
-      only(hits, i); write(hits[i], 1100, 250);
+      only(hits, i);
       setTimeout(() => { if (mine === run) { only(opens, i); void phone.offsetWidth; phone.classList.add("opened"); $(".player em", opens[i]).animate([{ left: 0 }, {}], { duration: 1100, delay: 250, easing: RISE, fill: "backwards" }); } }, 750);
     }
     choose(group, pick);
@@ -172,19 +172,20 @@
     const show = (v, x) => { const w = Math.floor(x), p = x - w; draw(svg, Math.min(room(), w), i => (v[w - 1 - i] ?? 4) * (i === 0 ? p : 1), p - .5); };
     const rest = () => { const v = voices[cur], c = room(); draw(svg, c, i => v[(v.length * 9 - 1 - i) % v.length]); };
     function say(x) { $$(".t", raws[cur]).forEach(t => t.classList.toggle("on", +t.dataset.b <= x)); levels.forEach((l, i) => l.style.transform = `scaleY(${clamp((voices[cur][Math.floor(x) - i] ?? 8) / 100, .22, 1)})`); }
+    const letGo = () => { cue.classList.remove("wait"); cue.textContent = cue.dataset.go; };
     function hold(self) {
       if (holding) return; holding = true; auto = self; t0 = performance.now(); halt();
       cur = (cur + 1) % voices.length; n = 0;
-      key.classList.add("down"); ch.classList.add("holding"); cue.classList.remove("wait"); cue.textContent = cue.dataset.hold;
+      key.classList.add("down"); ch.classList.add("holding"); cue.classList.add("wait"); cue.textContent = cue.dataset.keep;
       only(raws, cur); only(docs, cur); $(".ty", docs[cur]).style.display = "none"; say(-1);
       const v = voices[cur];
-      if (still.matches) { say(1e4); if (auto) release(); return; }
-      halt = loop(t => { n = t / BAR; show(n < v.length ? v : v.concat(Array(Math.ceil(n - v.length) + 1).fill(4)), n); say(n); if (n > v.length + 1) cue.textContent = cue.dataset.go; if (auto && n > v.length + 3) { release(); return false; } });
+      if (still.matches) { say(1e4); letGo(); if (auto) release(); return; }
+      halt = loop(t => { n = t / BAR; show(n < v.length ? v : v.concat(Array(Math.ceil(n - v.length) + 1).fill(4)), n); say(n); if (n > v.length + 1) letGo(); if (auto && n > v.length + 3) { release(); return false; } });
     }
     function release() {
       if (!holding) return; holding = false; key.classList.remove("down"); halt();
       const short = performance.now() - t0 < 350 && !auto;
-      ch.classList.remove("holding"); cue.textContent = cue.dataset.hold;
+      ch.classList.remove("holding"); cue.classList.remove("wait"); cue.textContent = cue.dataset.hold;
       const ty = $(".ty", docs[cur]); ty.style.display = "";
       if (short) { cur = (cur + voices.length - 1) % voices.length; only(raws, cur); only(docs, cur); cue.textContent = cue.dataset.keep; cue.classList.add("wait"); setTimeout(() => { cue.textContent = cue.dataset.hold; cue.classList.remove("wait"); }, 1400); return rest(); }
       type(ty, 400, 200);
@@ -220,7 +221,7 @@
       const step = PITCH * (small.matches ? .5 : 1), them = now.offsetLeft, mine = turns.find(([t]) => t.classList.contains("me"))[0].offsetLeft + 16 * step;
       now.style.transform = i === 1 ? `translateX(${Math.min(mine, innerWidth - 60) - them}px)` : ""; // the sun goes where that voice speaks
       rows.forEach((r, k) => r.classList.toggle("playing", k === (i === 1 ? 1 : 0)));
-      ch.dataset.show = i; rows.forEach(r => r.hidden = i > 0 && !r.classList.contains(i === 1 ? "me" : "them"));
+      ch.dataset.show = i; rows.forEach(r => r.hidden = i ? !r.classList.contains(i === 1 ? "me" : "them") : r.classList.contains("later"));
       if (still.matches) return fade(list);
       rows.forEach((r, k) => { if (r.hidden) return; const d = was[k] === null ? null : was[k] - r.getBoundingClientRect().top;
         r.animate(d === null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 420, easing: RISE }); });

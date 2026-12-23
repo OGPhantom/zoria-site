@@ -9,8 +9,8 @@
 
   "hero": {
     "h": "Say it / and it's written.",
-    "p": "Zoria writes down your voice notes on iPhone, your calls and dictation on Mac. Nothing you say is uploaded.",
-    "press": "Press", "what": "A sample, no microphone", "stop": "Stop", "again": "Again",
+    "p": "Zoria turns voice notes into text on your iPhone, and calls and dictation into text on your Mac. Nothing you say is uploaded.",
+    "press": "Press", "what": "Your microphone stays off", "stop": "Stop", "again": "Again",
     "pressLabel": "Press to record a sample note", "stopLabel": "Stop the sample", "againLabel": "Start again",
     "sample": "A sample. Your microphone is off.",
     "title": "Wedding speech",
@@ -22,9 +22,9 @@
     "h": "One word / finds it.",
     "p": "Search titles, transcripts and rewritten notes as you type. Tap a sentence, and the recording plays from there.",
     "group": "A word you remember",
-    "clock": "09:41", "note": "Note", "transcript": "Transcript",
+    "clock": "9:41", "note": "Note", "transcript": "Transcript",
     "cards": [
-      { "hue": "sky", "time": "0:25", "title": "Email about heating", "text": "Dear Mr Weber, The bedroom has been cold since Sunday: the radiator only gets warm at the top." },
+      { "hue": "sky", "time": "0:25", "title": "Email about heating", "text": "Okay, email to Mr Weber. It has been cold in the bedroom since Sunday, the radiator only gets warm at the top." },
       { "hue": "apricot", "time": "0:17", "title": "Wedding speech", "text": "An idea for the wedding speech. Start with the day we met on the train. She fell asleep, and we both missed our stop." },
       { "hue": "pool", "time": "0:21", "title": "Grandma's plum cake", "text": "200 g flour, 100 g butter, 80 g sugar, 2 eggs, 1 kg small blue plums. Cinnamon, only at the end." },
       { "hue": "butter", "time": "0:14", "title": "Opening scene", "text": "The story opens at a ferry stop at five in the morning. Nobody is there except a dog that seems to know the timetable." }
@@ -32,7 +32,7 @@
     "words": [
       { "word": "train", "card": 1, "at": 0.44, "saved": "December 23 at 7:49 AM", "now": "0:06", "before": "An idea for the wedding speech.",
         "line": "Start with the day we met on the train.", "after": "She fell asleep, and we both missed our stop." },
-      { "word": "radiator", "card": 0, "at": 0.58, "saved": "December 23 at 5:48 AM", "now": "0:09", "before": "Okay, email to Mr Weber about the heating. It has been cold in the bedroom since Sunday,",
+      { "word": "radiator", "card": 0, "at": 0.58, "saved": "December 23 at 5:48 AM", "now": "0:09", "before": "Okay, email to Mr Weber. It has been cold in the bedroom since Sunday,",
         "line": "the radiator only gets warm at the top.", "after": "Can someone come Thursday or Friday?" },
       { "word": "ferry", "card": 3, "at": 0.8, "saved": "December 22 at 6:12 AM", "now": "0:11", "before": "The story opens at a ferry stop at five in the morning. Nobody is there except a dog that seems to know the timetable.",
         "line": "The ferry is late, and the dog is not surprised.", "after": "" }
@@ -42,7 +42,7 @@
   "refine": {
     "h": "From rambling / to Dear Mr Weber.",
     "p": "Talk the way it comes out. On your iPhone, Apple Intelligence turns the note into an email, a list or a summary. Your own words are always kept.",
-    "said": "_Okay,_ *email* _to_ Mr Weber. _It has been_ *cold* _in the_ bedroom _since_ *Sunday,* _the_ radiator _only gets warm at the_ top. _Can someone come_ Thursday _or_ *Friday?* _And,_ *oh,* _thank him for fixing the_ *door.*",
+    "said": "_Okay,_ *email* _to_ Mr Weber. _It has been_ *cold* _in the_ bedroom _since_ *Sunday,* _the_ radiator _only gets warm at the_ top. _Can someone come_ Thursday _or_ *Friday?* _And, oh, thank him for fixing the_ *door.*",
     "tabs": ["Email", "List", "Summary"],
     "group": "Rewrite the note as",
     "results": [
@@ -67,7 +67,7 @@
   "calls": {
     "h": "Who said what, / and when.",
     "p": "On your Mac, Zoria records a call as two tracks: your voice and the other side. The transcript shows who spoke, with times.",
-    "legal": "Tell the others that you are recording: in many countries they have to agree.",
+    "legal": "Tell people you're recording. In many countries, they have to agree.",
     "tabs": ["Both", "Me", "Them"],
     "group": "Whose words to show",
     "title": "Kitchen renovation", "meta": "Yesterday at 11:00 · 22:41 · English",
@@ -75,20 +75,25 @@
       "nav": [["All recordings", "6"], ["Calls", "4"], ["Voice notes", "1"], ["Imported", "1"]],
       "new": "New call", "mic": "iMac Microphone", "system": "System audio", "record": "Record call",
       "head": "Calls", "search": "Search calls",
-      "list": [["butter", "Kitchen renovation", "Yesterday, 11:00", "22:41"], ["pool", "Weekly sync", "21 Dec", "31:05"], ["apricot", "Beekeeper interview", "20 Dec", "58:40"], ["pool", "Landlord about the heating", "19 Dec", "6:12"]]
+      "list": [["butter", "Kitchen renovation", "Yesterday, 11:00", "22:41"], ["pool", "Weekly sync", "21 Dec", "31:05"], ["apricot", "Beekeeper interview", "20 Dec", "58:40"], ["pool", "Insurance, water damage", "19 Dec", "6:12"]]
     },
     "lines": [
       ["0:04", "them", "The layout works, but the sink has to stay on the window side because of the pipes."],
-      ["0:14", "me", "That is fine. What matters to me is that we can cook there by the middle of March."],
+      ["0:14", "me", "That's fine. What matters to me is that we can cook there by the middle of March."],
       ["0:21", "them", "Then we order the worktop this week. Stone takes five weeks, oak takes two."],
       ["0:30", "me", "Oak, please. Can you send me the drawing with the measurements today?"],
-      ["0:50", "them", "You will have it by six."]
+      ["0:50", "them", "You'll have it by six."]
+    ],
+    "later": [
+      ["0:56", "me", "Perfect. And who takes the old worktop away?"],
+      ["1:02", "them", "We do, on the day we bring the new one."],
+      ["1:09", "me", "Good. Then I'll empty the kitchen the evening before."]
     ]
   },
 
   "languages": {
     "h": "Mix your languages.",
-    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and more than twenty on Mac. On iPhone, any recording can become English.",
+    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and 23 on Mac. On iPhone, any recording can be translated into English.",
     "tabs": ["As spoken", "In English"],
     "group": "Show the note",
     "lines": [
@@ -112,7 +117,7 @@
       ["Can I lock the phone?", "Yes. It keeps recording, with the timer on the Lock Screen."],
       ["What about old recordings?", "Import them on the iPhone, or drop audio and video on the Mac."],
       ["How do I get the text out?", "Share it, or export plain text. The Mac also writes Markdown and SRT subtitles."],
-      ["Which iPhones can rewrite a note?", "iPhone 15 Pro, 15 Pro Max, any iPhone 16 or later. Not in Russian, Ukrainian or Polish yet."],
+      ["Which iPhones can rewrite a note?", "iPhone 15 Pro, 15 Pro Max, any iPhone 16 or later. Rewriting doesn't work in Russian, Ukrainian or Polish yet."],
       ["Does it download anything?", "The Mac app does, once, and asks first: a speech model of 1.6 or 3.1 GB. The iPhone app works as it is; a larger model is optional."],
       ["Does the Mac app see what I type?", "It notices that another key was pressed and stores nothing of what you type. Dictation is off until you turn it on."]
     ]
