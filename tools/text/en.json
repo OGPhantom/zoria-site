@@ -13,8 +13,8 @@
     "press": "Press", "what": "A sample, no microphone", "stop": "Stop", "again": "Again",
     "pressLabel": "Press to record a sample note", "stopLabel": "Stop the sample", "againLabel": "Start again",
     "sample": "A sample. Your microphone is off.",
-    "title": "An idea for the wedding speech",
-    "note": "_An_ *idea* _for the_ wedding *speech.* Start _with the_ *day* _we_ met _on the_ *train.* _She fell_ *asleep,* _and we_ both *missed* _our_ stop. Then _the_ *letter* _she wrote me from_ *Lisbon.*",
+    "title": "Wedding speech",
+    "note": "_An_ *idea* _for the_ wedding *speech.* Start _with the_ *day* _we_ met _on the_ *train.* _She fell_ *asleep,* _and we_ both *missed* _our_ *stop.*",
     "done": "The note is written."
   },
 
@@ -24,16 +24,16 @@
     "group": "A word you remember",
     "clock": "09:41", "note": "Note", "transcript": "Transcript",
     "cards": [
-      { "hue": "sky", "time": "0:25", "title": "Email about heating", "text": "Dear Mr Weber, Thank you for having the door repaired so quickly. The bedroom has been cold since Sunday: the radiator only gets warm at the top." },
-      { "hue": "apricot", "time": "0:17", "title": "An idea for the wedding speech", "text": "An idea for the wedding speech. Start with the day we met on the train. She fell asleep, and we both missed our stop." },
+      { "hue": "sky", "time": "0:25", "title": "Email about heating", "text": "Dear Mr Weber, The bedroom has been cold since Sunday: the radiator only gets warm at the top." },
+      { "hue": "apricot", "time": "0:17", "title": "Wedding speech", "text": "An idea for the wedding speech. Start with the day we met on the train. She fell asleep, and we both missed our stop." },
       { "hue": "pool", "time": "0:21", "title": "Grandma's plum cake", "text": "200 g flour, 100 g butter, 80 g sugar, 2 eggs, 1 kg small blue plums. Cinnamon, only at the end." },
       { "hue": "butter", "time": "0:14", "title": "Opening scene", "text": "The story opens at a ferry stop at five in the morning. Nobody is there except a dog that seems to know the timetable." }
     ],
     "words": [
       { "word": "train", "card": 1, "at": 0.44, "saved": "December 23 at 7:49 AM", "now": "0:06", "before": "An idea for the wedding speech.",
-        "line": "Start with the day we met on the train.", "after": "She fell asleep, and we both missed our stop. Then the letter she wrote me from Lisbon. And only after that, the toast." },
-      { "word": "radiator", "card": 0, "at": 0.58, "saved": "December 23 at 5:48 AM", "now": "0:09", "before": "Okay, email to Mr Weber about the heating. So it has been cold in the bedroom since Sunday,",
-        "line": "the radiator only gets warm at the top.", "after": "I already let the air out twice, that did not help." },
+        "line": "Start with the day we met on the train.", "after": "She fell asleep, and we both missed our stop." },
+      { "word": "radiator", "card": 0, "at": 0.58, "saved": "December 23 at 5:48 AM", "now": "0:09", "before": "Okay, email to Mr Weber about the heating. It has been cold in the bedroom since Sunday,",
+        "line": "the radiator only gets warm at the top.", "after": "Can someone come Thursday or Friday?" },
       { "word": "ferry", "card": 3, "at": 0.8, "saved": "December 22 at 6:12 AM", "now": "0:11", "before": "The story opens at a ferry stop at five in the morning. Nobody is there except a dog that seems to know the timetable.",
         "line": "The ferry is late, and the dog is not surprised.", "after": "" }
     ]
@@ -42,13 +42,13 @@
   "refine": {
     "h": "From rambling / to Dear Mr Weber.",
     "p": "Talk the way it comes out. On your iPhone, Apple Intelligence turns the note into an email, a list or a summary. Your own words are always kept.",
-    "said": "_Okay,_ *email* _to_ Mr Weber. _So it has been_ *cold* _in the_ bedroom _since_ *Sunday,* _the_ radiator _only gets warm at the_ top. _I let the_ air _out_ *twice,* _that did not_ help. _Ask if someone can come_ Thursday _or_ *Friday* _morning. And,_ *oh,* _thank him for the_ *door,* _that was_ quick.",
+    "said": "_Okay,_ *email* _to_ Mr Weber. _It has been_ *cold* _in the_ bedroom _since_ *Sunday,* _the_ radiator _only gets warm at the_ top. _Can someone come_ Thursday _or_ *Friday?* _And,_ *oh,* _thank him for fixing the_ *door.*",
     "tabs": ["Email", "List", "Summary"],
     "group": "Rewrite the note as",
     "results": [
-      ["Dear Mr Weber,", "Thank you for having the door repaired so quickly.", "The bedroom has been cold since Sunday: the radiator only gets warm at the top. I have bled it twice, but that did not help. Could someone come on Thursday or Friday morning?", "Kind regards"],
-      ["• Thank Mr Weber for the door", "• Bedroom cold since Sunday", "• Radiator warm only at the top", "• Bled twice, no change", "• Someone to come on Thursday or Friday morning"],
-      ["The bedroom has been cold since Sunday. The radiator only gets warm at the top, and bleeding it twice did not help. Mr Weber should send someone on Thursday or Friday morning. He was quick with the door and deserves a thank you."]
+      ["Dear Mr Weber,", "The bedroom has been cold since Sunday: the radiator only gets warm at the top. Could someone come on Thursday or Friday?", "And thank you for fixing the door.", "Kind regards"],
+      ["• Bedroom cold since Sunday", "• Radiator only warm at the top", "• Someone to come on Thursday or Friday", "• Thank Mr Weber for fixing the door"],
+      ["The bedroom has been cold since Sunday. The radiator only gets warm at the top. Mr Weber should send someone on Thursday or Friday, and he deserves a thank you for fixing the door."]
     ]
   },
 
@@ -100,8 +100,8 @@
 
   "airplane": {
     "h": "Now turn off / the internet.",
-    "switch": "Airplane mode",
-    "same": "Nothing changed.",
+    "switch": "Airplane mode", "label": "Airplane / mode",
+    "same": "Nothing / changed.",
     "p": "The speech model runs on your iPhone and on your Mac, not on a server. No account, no analytics, no tracking.",
     "note": "Grandma's *plum* cake. _Two hundred grams of_ *flour,* _one hundred of_ butter, _eighty of_ sugar, _two_ *eggs,* _and a kilo of_ *plums,* _the_ small blue _ones._ Forty *minutes* _at a hundred and eighty_ degrees. _And_ *cinnamon* _only at the_ *end.*"
   },

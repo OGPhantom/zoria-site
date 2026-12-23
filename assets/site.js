@@ -119,22 +119,13 @@
 
   /* --------------------------------------------------------------------- 2. find: one word, and the note plays there */
   (() => {
-    const ch = $(".find"), field = $(".field", ch), group = $(".tabs", ch), typed = $(".typed", ch), cards = $$(".card", ch), hits = $$(".hit", ch), opens = $$(".open", ch);
-    const played = $(".track .played", ch), rest = $(".track .rest", ch), head = $(".head", ch), phone = $(".phone", ch), base = heights(played);
-    const buttons = $$("button", group); let run = 0, place = 0, halt = () => {}, cur = buttons[0];
-    const room = () => { const k = small.matches ? .5 : 1; return Math.floor((phone.offsetLeft + phone.parentElement.offsetLeft + (small.matches ? 0 : -20) - played.getBoundingClientRect().left) / (PITCH * k)); };
-    const voice = b => { const s = +b.dataset.card * 17; return i => clamp(base[(i * 3 + s) % base.length] * (.62 + .38 * Math.sin(i * .33 + s)), 5, 100); };
-    function paint(b, x, grow = 1) { // x: played bars
-      const n = room(), at = voice(b), k = small.matches ? .5 : 1;
-      const g = i => at(i) * (grow === 1 ? 1 : out(clamp(grow * 2 - i / n, 0, 1)));
-      draw(rest, n, i => i < x ? 0 : g(i)); draw(played, n, i => i < x ? g(i) : 0);
-      head.style.transform = `translateX(${x * PITCH * k}px)`;
-    }
-    const settle = b => { place = room() * b.dataset.at; paint(b, Math.round(place)); };
+    const ch = $(".find"), field = $(".field", ch), group = $(".tabs", ch), typed = $(".typed", ch), cards = $$(".card", ch), hits = $$(".hit", ch), opens = $$(".open", ch), phone = $(".phone", ch);
+    const first = $("button", group); let run = 0;
     async function pick(b, i, letters = 45) {
-      const mine = ++run; halt(); cur = b;
+      const mine = ++run;
       const w = b.dataset.word, card = +b.dataset.card;
-      if (still.matches) { typed.textContent = w; ch.classList.add("searching"); field.className = "field " + b.dataset.hue; only(hits, i); only(opens, i); fade(hits[i]); return settle(b); }
+      if (still.matches) { typed.textContent = w; ch.classList.add("searching"); field.className = "field " + b.dataset.hue; only(hits, i); only(opens, i); fade(hits[i]); return; }
+      hits.forEach(h => h.classList.remove("on"));
       cards.forEach(c => c.hidden = false); phone.classList.remove("opened"); typed.textContent = ""; await wait(260); if (mine !== run) return;
       for (let k = 1; k <= w.length; k++) { typed.textContent = w.slice(0, k); await wait(letters); if (mine !== run) return; }
       const was = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
@@ -143,21 +134,18 @@
       cards[card].animate(old ? [{ transform: `translate(${old.left - now.left}px,${old.top - now.top}px)` }, { transform: "none" }] : [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: RISE });
       field.className = "field " + b.dataset.hue;
       only(hits, i); write(hits[i], 1100, 250);
-      setTimeout(() => { if (mine === run) { only(opens, i); void phone.offsetWidth; phone.classList.add("opened"); } }, 750);
-      const goal = room() * b.dataset.at;
-      halt = loop(t => { paint(b, goal * out(clamp((t - 150) / 1500, 0, 1)), clamp(t / 700, 0, 1)); if (t > 1650) { place = goal; return false; } });
+      setTimeout(() => { if (mine === run) { only(opens, i); void phone.offsetWidth; phone.classList.add("opened"); $(".player em", opens[i]).animate([{ left: 0 }, {}], { duration: 1100, delay: 250, easing: RISE, fill: "backwards" }); } }, 750);
     }
     choose(group, pick);
-    typed.textContent = cur.dataset.word; phone.classList.add("opened");
-    settle(cur); addEventListener("resize", () => settle(cur));
-    arrive(ch, () => { riseUp(phone, phone.offsetHeight * .8); phone.classList.remove("opened"); typed.textContent = ""; cards.forEach(c => c.hidden = false); hits.forEach(h => h.classList.remove("on")); paint(cur, 0, 0); setTimeout(() => { if (!run) pick(cur, 0, 90); }, 1000); });
+    typed.textContent = first.dataset.word; phone.classList.add("opened");
+    arrive(ch, () => { riseUp(phone, phone.offsetHeight * .8); phone.classList.remove("opened"); typed.textContent = ""; cards.forEach(c => c.hidden = false); hits.forEach(h => h.classList.remove("on")); setTimeout(() => { if (!run) pick(first, 0, 90); }, 1000); });
   })();
 
   /* ---------------------------------------- 3. refine: the spoken words set behind the line, and rise again */
   (() => {
     const ch = $(".refine"), field = $(".field", ch), said = $$(".said .w", ch), results = $$(".result", ch);
     let run = 0;
-    const said0 = $(".said", ch), trace = said0.cloneNode(true); trace.classList.add("trace"); trace.setAttribute("aria-hidden", "true"); said0.after(trace); // where the words were, while they are away
+    const said0 = $(".said", ch), trace = said0.cloneNode(true); trace.classList.add("trace"); trace.setAttribute("aria-hidden", "true"); said0.after(trace); const traces = $$(".w", trace); // where the words were, while they are away
     const measure = () => { const end = field.getBoundingClientRect().bottom; said.forEach(w => { w.getAnimations().forEach(a => a.cancel()); w.home = getComputedStyle(w).transform; const r = w.getBoundingClientRect(); w.fall = end - r.top + 24; w.row = Math.round((end - r.bottom) / parseFloat(getComputedStyle(w.parentElement).lineHeight)); w.x = r.left / innerWidth; });
       const top = Math.max(...said.map(w => w.row)); said.forEach(w => { w.down = w.row * 110 + w.x * 200; w.up = (top - w.row) * 110 + w.x * 200; }); }; // the lowest row sets first and rises last, so no word passes through another
     const rise = () => said.forEach((w, i) => w.animate([{ transform: `translateY(${w.fall}px)` }, { transform: w.home }], { duration: 1000, delay: w.up, easing: RISE, fill: "backwards" }));
@@ -166,11 +154,12 @@
       if (still.matches) { only(results, i); return fade(results[i]); }
       measure();
       const falls = said.map((w, k) => w.animate([{ transform: w.home }, { transform: `translateY(${w.fall}px)` }], { duration: 620, delay: w.down, easing: SET, fill: "both" }));
-      results.forEach(r => r.classList.remove("on")); ch.classList.add("setting");
-      await wait(760); if (mine !== run) return;
+      traces.forEach((w, k) => w.animate([{ opacity: 0 }, { opacity: .16 }], { duration: 260, delay: said[k].down + 460, fill: "both" }));
+      results.forEach(r => r.classList.remove("on"));
+      await wait(480); if (mine !== run) return;
       only(results, i); write(results[i], 900);
       await wait(1500); if (mine !== run) return;
-      falls.forEach(a => a.cancel()); rise(); await wait(1500); if (mine === run) ch.classList.remove("setting");
+      falls.forEach(a => a.cancel()); rise(); traces.forEach((w, k) => w.animate([{ opacity: .16 }, { opacity: 0 }], { duration: 160, delay: said[k].up, fill: "both" }));
     });
     arrive(ch, () => { measure(); rise(); write(results[0], 900, 700); });
   })();
@@ -250,12 +239,15 @@
     choose($(".tabs", ch), (b, i) => { ch.classList.toggle("english", i === 1); rows.forEach(r => { const s = $(i ? ".b" : ".a", r); if (s && $(".b", r)) write(s, 420, 60); }); });
   })();
 
-  /* ------------------------------------------------- 7. airplane: the clouds go, the words keep coming */
+  /* ------------------------------------------------- 7. airplane: the clouds go, the sun and the words go on */
   (() => {
-    const ch = $(".airplane"), sw = $(".switch", ch), svg = $(".bars", ch), ts = $$(".written .t", ch), base = heights(svg).reverse(), clouds = $$(".cloud", ch);
+    const ch = $(".airplane"), sw = $(".switch", ch), sun = $(".field > .half", ch), ts = $$(".written .t", ch), base = heights(sun), clouds = $$(".cloud", ch);
     const total = +ts[ts.length - 1].dataset.b + 12; let halt = () => {}, x = 0;
-    const room = () => Math.min(90, Math.ceil(svg.getBoundingClientRect().left / (PITCH * (small.matches ? .5 : 1))) + 1);
-    const say = n => { const w = Math.floor(n), p = n - w, c = room(); draw(svg, c, i => (base[(w - 1 - i + base.length * 9) % base.length]) * (i === 0 ? p : 1), p - .5); ts.forEach(t => t.classList.toggle("next", +t.dataset.b > n)); };
+    let level = .5;
+    const say = n => { // the sun is as loud as the word
+      level += ((base[Math.floor(n)] ?? 5) / 100 - level) * .16; sun.style.transform = `scale(${(.74 + .5 * level).toFixed(3)})`;
+      const said = ts.filter(t => +t.dataset.b <= n).length; ts.forEach((t, i) => { t.classList.toggle("next", i >= said); t.classList.toggle("tip", i === said - 1 && n < total); });
+    };
     sw.addEventListener("click", () => { const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on); ch.classList.toggle("offline", on); });
     if (still.matches) return;
     watch($(".field", ch), seen => { // written over and over while it is on screen; the finished note rests for four seconds

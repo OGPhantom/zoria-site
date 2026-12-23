@@ -194,8 +194,7 @@ def phone(T):
 
 def find(T):
     t = T["find"]
-    h, _ = voice(T["hero"]["note"])
-    words = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-i="{i}" data-card="{w["card"]}" data-at="{w["at"]}"'
+    words = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-i="{i}" data-card="{w["card"]}"'
                     f' data-hue="{t["cards"][w["card"]]["hue"]}" data-word="{attr(w["word"])}">{esc(w["word"])}</button>' for i, w in enumerate(t["words"]))
     big = lambda s: s[0].upper() + s[1:]
     lines = "".join(f'<p class="hit{" on" if i == 0 else ""}">'
@@ -206,7 +205,6 @@ def find(T):
     <div class="wrap"><h2>{broken(t["h"])}</h2>
       <div class="tabs big" role="group" aria-label="{attr(t["group"])}">{words}</div>
       {phone(T)}</div>
-    <div class="track">{bars(h[:70], 200, "played")}{bars(h[:70], 200, "rest")}<span class="head">{SUN}</span></div>
   </div>
   <div class="wrap under"><div class="hits" aria-live="polite">{lines}</div><p class="lead">{esc(t["p"])}</p></div>
 </section>"""
@@ -214,7 +212,7 @@ def find(T):
 
 def refine(T):
     t = T["refine"]
-    results = "".join(f'<div class="result{" on" if i == 0 else ""}">' + "".join(f"<p>{esc(p)}</p>" for p in r) + "</div>"
+    results = "".join(f'<div class="result{" on" if i == 0 else ""}">' + "".join(f'<p{" class=li" if p[0] == "•" else ""}>{esc(p)}</p>' for p in r) + "</div>"
                       for i, r in enumerate(t["results"]))
     return f"""
 <section class="ch refine" id="refine">
@@ -292,7 +290,7 @@ def languages(T):
                    + (f'<span class="b" lang="en">{broken(l["english"])}</span>' if l["said"] != l["english"] else "") + "</p></div>" for l in t["lines"])
     return f"""
 <section class="ch languages" id="languages">
-  <div class="wrap"><h2>{broken(t["h"])}</h2></div>
+  <div class="butter name"><div class="wrap"><h2>{broken(t["h"])}</h2></div></div>
   <div class="bands" aria-live="polite">{rows}</div>
   <div class="wrap under"><div>{tabs(t["tabs"], "languages", t["group"])}</div><p class="lead">{esc(t["p"])}</p></div>
 </section>"""
@@ -305,13 +303,14 @@ def airplane(T):
 <section class="ch airplane" id="airplane">
   <div class="field sky"><div class="wrap">
     <h2>{broken(t["h"])}</h2>
-    <button type="button" class="switch" role="switch" aria-checked="false" aria-label="{attr(t["switch"])}"><span class="knob">{PLANE}</span></button>
+    <button type="button" class="switch" role="switch" aria-checked="false" aria-label="{attr(t["switch"])}"><span class="knob">{PLANE}</span><b>{broken(t["label"])}</b></button>
+    <p class="same" aria-live="polite">{broken(t["same"])}</p>
   </div>
     <div class="clouds" aria-hidden="true">{CLOUD}{CLOUD}</div>
-    <div class="track">{bars(list(reversed(h))[:90], 110)}{SUN}</div>
+    <span class="half" data-h="{",".join(map(str, h))}"></span>
   </div>
   <div class="wrap under"><p class="written">{timed(t["note"])}</p>
-    <div class="lead"><p>{esc(t["p"])}</p><p class="same">{esc(t["same"])}</p></div></div>
+    <p class="lead">{esc(t["p"])}</p></div>
 </section>"""
 
 
