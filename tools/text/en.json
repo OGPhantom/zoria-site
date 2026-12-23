@@ -94,7 +94,7 @@
 
   "languages": {
     "h": "Mix your languages.",
-    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and 23 on Mac. On iPhone, any recording can be translated into English.",
+    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and 23 on Mac. On iPhone, any recording can be translated into English. If you mix Spanish and Catalan there, get the larger model.",
     "tabs": ["As spoken", "In English"],
     "group": "Show the note",
     "lines": [
@@ -115,11 +115,11 @@
   "questions": {
     "h": "Before / you ask.",
     "list": [
-      ["Can I lock the phone?", "Yes. It keeps recording, with the timer on the Lock Screen."],
+      ["Can I lock the phone?", "Yes. It keeps recording, with the timer on the Lock Screen. Even if the app crashes, the recording is still there."],
       ["What about old recordings?", "Import them on the iPhone, or drop audio and video on the Mac."],
       ["How do I get the text out?", "Share it, or export plain text. The Mac also writes Markdown and SRT subtitles."],
       ["Which iPhones can rewrite a note?", "iPhone 15 Pro, 15 Pro Max, any iPhone 16 or later. Rewriting doesn't work in Russian, Ukrainian or Polish yet."],
-      ["Does it download anything?", "The Mac app does, once, and asks first: a speech model of 1.6 or 3.1 GB. The iPhone app works as it is; a larger model is optional."],
+      ["Does it download anything?", "The Mac app does, and asks first: a speech model for calls, 3.1 GB, and one for dictation, 1.6 GB. The iPhone app works as it is; a larger model is optional."],
       ["Does the Mac app see what I type?", "It notices that another key was pressed and stores nothing of what you type. Dictation is off until you turn it on."]
     ]
   },

@@ -1,7 +1,7 @@
 {
   "lang": "de",
   "meta": {
-    "title": "Zoria: Sprache zu Text",
+    "title": "Zoria: Audio zu Text",
     "description": "Sprachnotizen, Anrufe und Diktate werden auf iPhone und Mac zu Text. Nichts, was du sagst, wird hochgeladen."
   },
   "header": { "home": "Zoria, zur Startseite", "privacy": "Datenschutz", "support": "Support", "language": "Sprache" },
@@ -40,7 +40,7 @@
   },
 
   "refine": {
-    "h": "Vom Gerede / zur E-Mail.",
+    "h": "Drauflosreden, / E-Mail fertig.",
     "p": "Rede, wie es kommt. Auf dem iPhone macht Apple Intelligence aus der Notiz eine E-Mail, eine Liste oder eine Zusammenfassung. Deine eigenen Worte bleiben immer erhalten.",
     "said": "_Okay,_ *E-Mail* _an_ Herrn Weber. _Im_ Schlafzimmer _ist es seit_ *Sonntag* *kalt,* _die_ Heizung _wird nur_ oben _warm._ _Kann jemand am_ Donnerstag _oder_ *Freitag* _kommen?_ _Und, ach ja, danke, dass er die_ *Tür* _repariert hat._",
     "tabs": ["E-Mail", "Liste", "Kurz"],
@@ -54,7 +54,7 @@
 
   "dictate": {
     "h": "Taste halten / und reden.",
-    "p": "Halte auf dem Mac die rechte Command-Taste, sprich, lass los. Der Text steht in der App, in der du gerade bist.",
+    "p": "Halte auf dem Mac die rechte Command-Taste gedrückt, sprich, lass los. Der Text steht in der App, in der du gerade bist.",
     "key": "command", "hold": "Halten", "keep": "Weiter halten", "go": "Loslassen", "listening": "Listening",
     "keyLabel": "Halten, um ein Beispiel zu diktieren",
     "samples": [
@@ -94,7 +94,7 @@
 
   "languages": {
     "h": "Misch deine / Sprachen.",
-    "p": "Wähl die aus, die du sprichst, und Zoria hört, welche es gerade ist. 99 Sprachen auf dem iPhone und 23 auf dem Mac. Auf dem iPhone lässt sich jede Aufnahme ins Englische übersetzen.",
+    "p": "Wähl die aus, die du sprichst, und Zoria hört, welche es gerade ist. 99 Sprachen auf dem iPhone und 23 auf dem Mac. Auf dem iPhone lässt sich jede Aufnahme ins Englische übersetzen. Wer dort Spanisch und Katalanisch mischt, lädt das größere Modell.",
     "tabs": ["Wie gesagt", "Auf Englisch"],
     "group": "Notiz zeigen",
     "lines": [
@@ -108,19 +108,19 @@
     "h": "Jetzt schalte / das Internet aus.",
     "switch": "Flugmodus", "label": "Flug- / modus",
     "same": "Alles / wie vorher.",
-    "p": "Das Sprachmodell läuft auf deinem iPhone und auf deinem Mac, nicht auf einem Server. Kein Konto, keine Analyse, kein Tracking.",
+    "p": "Das Sprachmodell läuft auf deinem iPhone und auf deinem Mac, nicht auf einem Server. Kein Konto, keine Nutzungsanalyse, kein Tracking.",
     "note": "Omas *Pflaumenkuchen.* _Zweihundert Gramm_ *Mehl,* _hundert_ Butter, _achtzig_ Zucker, _zwei_ *Eier* _und ein Kilo_ *Pflaumen,* _die_ kleinen _blauen._ Vierzig *Minuten* _bei hundertachtzig_ Grad. _Und_ *Zimt* _erst ganz am_ *Ende.*"
   },
 
   "questions": {
     "h": "Noch / Fragen?",
     "list": [
-      ["Kann ich das Telefon sperren?", "Ja. Die Aufnahme läuft weiter, mit dem Timer auf dem Sperrbildschirm."],
+      ["Kann ich das Telefon sperren?", "Ja. Die Aufnahme läuft weiter, mit dem Timer auf dem Sperrbildschirm. Selbst wenn die App abstürzt, geht sie nicht verloren."],
       ["Und alte Aufnahmen?", "Auf dem iPhone importieren, auf dem Mac ins Fenster ziehen: Audio und Video."],
       ["Wie bekomme ich den Text heraus?", "Teilen oder als reinen Text exportieren. Der Mac schreibt auch Markdown und SRT-Untertitel."],
       ["Welche iPhones können umschreiben?", "iPhone 15 Pro, 15 Pro Max und jedes iPhone 16 oder neuer. Auf Russisch, Ukrainisch und Polnisch geht es noch nicht."],
-      ["Lädt es etwas herunter?", "Die Mac-App ja, einmal, und sie fragt vorher: ein Sprachmodell mit 1,6 oder 3,1 GB. Die iPhone-App läuft sofort, ein größeres Modell ist freiwillig."],
-      ["Liest die Mac-App mit?", "Sie merkt, dass eine andere Taste gedrückt wurde, und speichert nichts davon, was du tippst. Das Diktat ist aus, bis du es einschaltest."]
+      ["Lädt es etwas herunter?", "Die Mac-App ja, und sie fragt vorher: ein Sprachmodell für Anrufe, 3,1 GB, und eins fürs Diktat, 1,6 GB. Die iPhone-App läuft sofort, ein größeres Modell ist optional."],
+      ["Liest die Mac-App mit?", "Sie merkt, dass eine andere Taste gedrückt wurde, und speichert nichts von dem, was du tippst. Das Diktat ist aus, bis du es einschaltest."]
     ]
   },
 
