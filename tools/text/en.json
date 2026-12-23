@@ -88,7 +88,7 @@
 
   "languages": {
     "h": "Mix your languages.",
-    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 on iPhone and more than twenty on Mac. On iPhone, any recording can become English.",
+    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and more than twenty on Mac. On iPhone, any recording can become English.",
     "tabs": ["As spoken", "In English"],
     "group": "Show the note",
     "lines": [
