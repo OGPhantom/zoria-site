@@ -60,7 +60,7 @@
     const target = $(".field", ch) || ch;
     if (target.getBoundingClientRect().top < innerHeight * .6) return enter();
     ch.classList.add("before");
-    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); ch.classList.remove("before"); enter(); } }, { threshold: share }).observe(target);
+    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); ch.classList.remove("before"); enter(); } }, { threshold: share, rootMargin: "99999px 0px 0px" }).observe(target); // a chapter that was jumped over has arrived too
   }
   /** Tells `on` whether the element is on screen. */
   const watch = (el, on) => new IntersectionObserver(e => on(e[e.length - 1].isIntersecting), { threshold: .15 }).observe(el);
@@ -77,7 +77,7 @@
   /* ------------------------------------------------------------------- 1. hero: press the sun, and it is written */
   (() => {
     const ch = $(".hero"), sun = $(".sun", ch), [right, left] = $$(".bars", ch), clock = $(".clock span", ch), note = $(".note", ch);
-    const face = $(".face b", ch), status = $("[role=status]", ch), labels = sun.dataset.labels.split("|"), ts = $$(".note .t", ch);
+    const face = $(".ask b", ch), status = $("[role=status]", ch), labels = sun.dataset.labels.split("|"), ts = $$(".note .t", ch);
     const fall = k => 1 - .5 * Math.min(k, 90) / 90; // older sound stands lower, as a ridge does further away
     const ridge = heights(right), total = ridge.length, raw = ridge.map((h, i) => h / fall(i)).reverse();
     let halt = () => {}, n = total, state = "rest";
@@ -155,8 +155,9 @@
 
   /* ---------------------------------------- 3. refine: the spoken words set behind the line, and rise again */
   (() => {
-    const ch = $(".refine"), field = $(".field", ch), said = $$(".w", ch), results = $$(".result", ch);
+    const ch = $(".refine"), field = $(".field", ch), said = $$(".said .w", ch), results = $$(".result", ch);
     let run = 0;
+    const said0 = $(".said", ch), trace = said0.cloneNode(true); trace.classList.add("trace"); trace.setAttribute("aria-hidden", "true"); said0.after(trace); // where the words were, while they are away
     const measure = () => { const end = field.getBoundingClientRect().bottom; said.forEach(w => { w.getAnimations().forEach(a => a.cancel()); w.home = getComputedStyle(w).transform; const r = w.getBoundingClientRect(); w.fall = end - r.top + 24; w.row = Math.round((end - r.bottom) / parseFloat(getComputedStyle(w.parentElement).lineHeight)); w.x = r.left / innerWidth; });
       const top = Math.max(...said.map(w => w.row)); said.forEach(w => { w.down = w.row * 110 + w.x * 200; w.up = (top - w.row) * 110 + w.x * 200; }); }; // the lowest row sets first and rises last, so no word passes through another
     const rise = () => said.forEach((w, i) => w.animate([{ transform: `translateY(${w.fall}px)` }, { transform: w.home }], { duration: 1000, delay: w.up, easing: RISE, fill: "backwards" }));
@@ -165,11 +166,11 @@
       if (still.matches) { only(results, i); return fade(results[i]); }
       measure();
       const falls = said.map((w, k) => w.animate([{ transform: w.home }, { transform: `translateY(${w.fall}px)` }], { duration: 620, delay: w.down, easing: SET, fill: "both" }));
-      results.forEach(r => r.classList.remove("on"));
-      await wait(260); if (mine !== run) return;
-      only(results, i); write(results[i], 1000);
+      results.forEach(r => r.classList.remove("on")); ch.classList.add("setting");
+      await wait(760); if (mine !== run) return;
+      only(results, i); write(results[i], 900);
       await wait(1500); if (mine !== run) return;
-      falls.forEach(a => a.cancel()); rise();
+      falls.forEach(a => a.cancel()); rise(); await wait(1500); if (mine === run) ch.classList.remove("setting");
     });
     arrive(ch, () => { measure(); rise(); write(results[0], 900, 700); });
   })();
@@ -220,9 +221,11 @@
     const ch = $(".calls"), rows = $$("li", ch), list = $("ol", ch), svgs = $$(".two .bars", ch).map(s => [s, heights(s)]), now = $(".now", ch);
     const turns = $$(".turn", ch).map(t => [t, +t.style.getPropertyValue("--n")]);
     const down = s => s.classList.contains("them") ? -1 : 1;
-    const groups = $$(".tabs", ch); // the big pills on the field and the app's own in the window say the same thing
-    groups.forEach(g => choose(g, (b, i) => {
-      groups.forEach(x => $$("button", x).forEach((y, k) => y.setAttribute("aria-pressed", k === i)));
+    const flags = $$("button.turn", ch), pills = $$(".tabs button", ch); // the flags on the line and the app's own pills in the window say the same thing
+    flags.forEach(f => f.addEventListener("click", () => side(+ch.dataset.show === +f.dataset.i ? 0 : +f.dataset.i)));
+    choose($(".tabs", ch), (b, i) => side(i));
+    function side(i) {
+      pills.forEach((y, k) => y.setAttribute("aria-pressed", k === i)); flags.forEach(f => f.setAttribute("aria-pressed", +f.dataset.i === i));
       list.style.minHeight = Math.max(list.offsetHeight, parseFloat(list.style.minHeight) || 0) + "px";
       const was = rows.map(r => r.hidden ? null : r.getBoundingClientRect().top);
       const step = PITCH * (small.matches ? .5 : 1), them = now.offsetLeft, mine = turns.find(([t]) => t.classList.contains("me"))[0].offsetLeft + 16 * step;
@@ -232,7 +235,7 @@
       if (still.matches) return fade(list);
       rows.forEach((r, k) => { if (r.hidden) return; const d = was[k] === null ? null : was[k] - r.getBoundingClientRect().top;
         r.animate(d === null ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 420, easing: RISE }); });
-    }));
+    }
     addEventListener("resize", () => list.style.minHeight = "");
     arrive(ch, () => {
       const full = now.offsetLeft;
@@ -247,31 +250,33 @@
     choose($(".tabs", ch), (b, i) => { ch.classList.toggle("english", i === 1); rows.forEach(r => { const s = $(i ? ".b" : ".a", r); if (s && $(".b", r)) write(s, 420, 60); }); });
   })();
 
-  /* ------------------------------------------------- 7. airplane: the signal goes, the words keep coming */
+  /* ------------------------------------------------- 7. airplane: the clouds go, the words keep coming */
   (() => {
-    const ch = $(".airplane"), sw = $(".switch", ch), svg = $(".bars", ch), ts = $$(".written .t", ch), base = heights(svg).reverse(), mast = $(".mast", ch);
+    const ch = $(".airplane"), sw = $(".switch", ch), svg = $(".bars", ch), ts = $$(".written .t", ch), base = heights(svg).reverse(), clouds = $$(".cloud", ch);
     const total = +ts[ts.length - 1].dataset.b + 12; let halt = () => {}, x = 0;
     const room = () => Math.min(90, Math.ceil(svg.getBoundingClientRect().left / (PITCH * (small.matches ? .5 : 1))) + 1);
     const say = n => { const w = Math.floor(n), p = n - w, c = room(); draw(svg, c, i => (base[(w - 1 - i + base.length * 9) % base.length]) * (i === 0 ? p : 1), p - .5); ts.forEach(t => t.classList.toggle("next", +t.dataset.b > n)); };
     sw.addEventListener("click", () => { const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on); ch.classList.toggle("offline", on); });
     if (still.matches) return;
     watch($(".field", ch), seen => { // written over and over while it is on screen; the finished note rests for four seconds
-      halt(); mast.classList.toggle("ringing", seen); if (!seen) return;
+      halt(); if (!seen) return;
       const from = x; halt = loop(t => { x = from + t / BAR; if (x > total + 65) { x = 0; watchAgain(); return false; } say(Math.min(x, total)); });
     });
     function watchAgain() { halt = loop(t => { x = t / BAR; if (x > total + 65) { watchAgain(); return false; } say(Math.min(x, total)); }); }
     x = total * .45; say(x);
-    arrive(ch, () => { riseUp(sw, sw.offsetHeight + 40); riseUp(mast, 420, 150); });
+    arrive(ch, () => { riseUp(sw, sw.offsetHeight + 40); clouds.forEach((c, i) => c.animate([{ transform: "translateX(60vw)" }, { transform: "none" }], { duration: 1300 + i * 400, easing: RISE, fill: "backwards" })); });
+  })();
+
+  /* ----------------------------------------------------------------------------- 8. questions: the mark is drawn */
+  (() => {
+    const ch = $(".questions"), hook = $(".hook path", ch), dot = $(".half", ch);
+    arrive(ch, () => { const l = hook.getTotalLength(); hook.style.strokeDasharray = l; const a = hook.animate([{ strokeDashoffset: l }, { strokeDashoffset: 0 }], { duration: 800, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "backwards" }); a.onfinish = () => hook.style.strokeDasharray = "";
+      dot.animate([{ transform: "translateY(110%)" }, { transform: "none" }], { duration: 700, delay: 650, easing: RISE, fill: "backwards" }); });
   })();
 
   /* ------------------------------------------------------------------------------- 9. closing: the sun is up */
   (() => {
-    const ch = $(".closing"), sun = $(".whole", ch), svgs = $$(".at > .bars", ch).map(s => [s, heights(s)]);
-    let halt = () => {};
-    const wave = t => svgs.forEach(([s, h]) => draw(s, h.length, i => h[i] * (.55 + .9 * Math.exp(-(((i * 14 - t * .9 + 60) / 130) ** 2)))));
-    const spread = () => { halt(); halt = loop(t => { wave(t); return t < 2600; }); };
-    sun.addEventListener("click", () => { if (still.matches) return; ch.classList.remove("ringing"); void ch.offsetWidth; ch.classList.add("ringing"); setTimeout(() => ch.classList.remove("ringing"), 2300); spread(); });
-    arrive(ch, () => { ch.classList.add("dawn"); void ch.offsetWidth; ch.classList.remove("dawn"); spread(); }, .55);
-    ch.classList.contains("before") && ch.classList.add("dawn");
+    const ch = $(".closing"), sun = $(".risen", ch), svgs = $$(".at > .bars", ch).map(s => [s, heights(s)]);
+    arrive(ch, () => { riseUp(sun, sun.offsetHeight * .9); loop(t => { svgs.forEach(([s, h]) => draw(s, h.length, i => h[i] * out(clamp((t - 200 - i * 9) / 500, 0, 1)))); return t < 2200; }); }, .4);
   })();
 })();

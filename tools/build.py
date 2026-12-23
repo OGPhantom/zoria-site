@@ -118,6 +118,11 @@ PLANE = ('<svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21
          'l7.9-2.5v4.9l-2.1 1.6v1.5l3.7-1.1 3.7 1.1v-1.5l-2.1-1.6v-4.9z"/></svg>')
 
 
+# A cloud is what the sun is: half circles standing on a line.
+CLOUD = '<svg class="cloud" viewBox="-3 -3 446 186"><path d="M0 180a78 78 0 0 1 100-75a124 124 0 0 1 226-16a92 92 0 0 1 114 91z"/></svg>'
+HOOK = '<svg class="hook" viewBox="0 0 300 330"><path d="M42 142a108 108 0 1 1 166 91q-58 36-58 97"/></svg>'
+
+
 def header(T, up="", here=""):
     t = T["header"]
     link = lambda key: f'<a href="{up}{key}/"' + (' aria-current="page"' if key == here else "") + f">{esc(t[key])}</a>"
@@ -146,7 +151,7 @@ def hero(T):
     <div class="wrap"><h1>{broken(t["h"])}</h1></div>
     <div class="at">{bars(ridge, 200, "right", start=0)}{bars(ridge, 200, "left", start=0)}{RINGS}
       <button type="button" class="sun" aria-label="{attr(t["pressLabel"])}" data-labels="{attr("|".join([t["pressLabel"], t["stopLabel"], t["againLabel"]]))}">
-        <span class="face"><b>{esc(t["press"])}</b><span class="clock"><i></i><span>0:00</span></span></span></button></div>
+        <span class="face"><span class="ask"><b>{esc(t["press"])}</b><small>{esc(t["what"])}</small></span><span class="clock"><i></i><span>0:00</span></span></span></button></div>
   </div>
   <div class="wrap under">
     <p class="written pitch">{esc(t["p"])}</p>
@@ -215,7 +220,7 @@ def refine(T):
 <section class="ch refine" id="refine">
   <div class="field sky"><div class="wrap">
     <h2>{broken(t["h"])}</h2>
-    <p class="said">{spoken(t["said"])}</p>
+    <div class="ramble"><p class="said">{spoken(t["said"])}</p></div>
   </div></div>
   <div class="wrap under">
     <p class="lead">{esc(t["p"])}</p>
@@ -251,7 +256,10 @@ def calls(T):
     me, them, turns = [], [], ""
     for k, (at, who, text) in enumerate(t["lines"] * 2):
         if k < len(t["lines"]):
-            turns += f'<span class="turn {who}" style="--n:{len(me)}"><time>{at}</time><b>{esc(t["tabs"][1 if who == "me" else 2])}</b></span>'
+            name = f'<b>{esc(t["tabs"][1 if who == "me" else 2])}</b><time>{at}</time>'
+            # the first flag of each side shows only that side; the later ones just stand there
+            turns += (f'<button type="button" class="turn {who}" aria-pressed="false" data-i="{1 if who == "me" else 2}" style="--n:{len(me)}">{name}</button>' if k < 2
+                      else f'<span class="turn {who}" style="--n:{len(me)}">{name}</span>')
         h, _s = voice(re.sub(r"(\w{6,})", r"*\1*", text))
         me += h if who == "me" else [2] * len(h)
         them += h if who == "them" else [2] * len(h)
@@ -266,7 +274,7 @@ def calls(T):
     return f"""
 <section class="ch calls" id="calls">
   <div class="field butter">
-    <div class="wrap"><h2>{broken(t["h"])}</h2>{tabs(t["tabs"], "calls", t["group"], "big")}</div>
+    <div class="wrap"><h2>{broken(t["h"])}</h2></div>
     <div class="two">{bars(me[:220], 225, "me")}{bars(them[:220], 175, "them", down=True)}{turns}<span class="now">{SUN}</span></div>
   </div>
   <div class="wrap under">
@@ -299,7 +307,7 @@ def airplane(T):
     <h2>{broken(t["h"])}</h2>
     <button type="button" class="switch" role="switch" aria-checked="false" aria-label="{attr(t["switch"])}"><span class="knob">{PLANE}</span></button>
   </div>
-    <div class="mast" aria-hidden="true">{RINGS}<i></i></div>
+    <div class="clouds" aria-hidden="true">{CLOUD}{CLOUD}</div>
     <div class="track">{bars(list(reversed(h))[:90], 110)}{SUN}</div>
   </div>
   <div class="wrap under"><p class="written">{timed(t["note"])}</p>
@@ -311,7 +319,10 @@ def questions(T):
     t = T["questions"]
     items = "".join(f"<div><h3>{esc(q)}</h3><p>{esc(a)}</p></div>" for q, a in t["list"])
     return f"""
-<section class="ch questions" id="questions"><div class="wrap"><h2>{broken(t["h"])}</h2><div class="qs">{items}</div></div></section>"""
+<section class="ch questions" id="questions">
+  <div class="field apricot"><div class="wrap"><h2>{broken(t["h"])}</h2><div class="ask-mark" aria-hidden="true">{HOOK}{SUN}</div></div></div>
+  <div class="wrap qs">{items}</div>
+</section>"""
 
 
 def closing(T):
@@ -319,8 +330,8 @@ def closing(T):
     h, _ = voice(T["airplane"]["note"])
     return f"""
 <section class="ch closing" id="closing">
-  <div class="field butter"><div class="wrap"><h2>{broken(t["h"])}</h2></div>
-    <div class="at">{bars(h[:100], 64, "right")}{bars(h[:100], 64, "left")}<div class="risen">{RINGS}<button type="button" class="whole" aria-label="{attr(t["sun"])}"></button></div></div>
+  <div class="field butter"><h2 class="risen">{broken(t["h"])}</h2>
+    <div class="at">{bars(h[:130], 170, "right", start=0)}{bars(h[:130], 170, "left", start=0)}</div>
   </div>
   <div class="wrap under">{plate(T)}<p class="lead">{esc(t["p"])}</p></div>
 </section>"""

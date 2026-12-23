@@ -10,7 +10,7 @@
   "hero": {
     "h": "Say it / and it's written.",
     "p": "Zoria writes down your voice notes on iPhone, your calls and dictation on Mac. Nothing you say is uploaded.",
-    "press": "Press", "stop": "Stop", "again": "Again",
+    "press": "Press", "what": "A sample, no microphone", "stop": "Stop", "again": "Again",
     "pressLabel": "Press to record a sample note", "stopLabel": "Stop the sample", "againLabel": "Start again",
     "sample": "A sample. Your microphone is off.",
     "title": "An idea for the wedding speech",
@@ -58,7 +58,7 @@
     "key": "command", "hold": "Hold", "keep": "Keep holding", "go": "Let go", "listening": "Listening",
     "keyLabel": "Hold to dictate a sample",
     "samples": [
-      { "app": "Message", "to": "To: Mia", "said": "~Um,~ ~I'll~ ~be,~ I'll _be_ *ten* minutes *late.* ~Could~ ~you,~ _could you_ order _me a_ *soup?*", "typed": "I'll be ten minutes late. Could you order me a soup?" },
+      { "app": "Message", "to": "To: Mia", "said": "~Um,~ ~I'll~ ~be,~ I'll _be_ *ten* minutes *late.* ~Could~ ~you,~ _could you_ order _me_ *lunch?*", "typed": "I'll be ten minutes late. Could you order me lunch?" },
       { "app": "Email", "to": "Subject: The contract", "said": "~The,~ ~um,~ _the_ *contract* _looks_ good. ~I'll~ ~sign~ ~it,~ _I'll_ sign _it on_ *Monday.*", "typed": "The contract looks good. I'll sign it on Monday." },
       { "app": "Document", "to": "Chapter two", "said": "~It~ ~starts,~ _it_ starts _with the_ *rain.* ~And,~ ~um,~ _and_ nobody _has an_ *umbrella.*", "typed": "It starts with the rain. And nobody has an umbrella." }
     ]
@@ -66,7 +66,7 @@
 
   "calls": {
     "h": "Who said what, / and when.",
-    "p": "On your Mac, Zoria records a call as two tracks: your voice and the other side. The transcript shows who spoke, minute by minute.",
+    "p": "On your Mac, Zoria records a call as two tracks: your voice and the other side. The transcript shows who spoke, with times.",
     "legal": "Tell the others that you are recording: in many countries they have to agree.",
     "tabs": ["Both", "Me", "Them"],
     "group": "Whose words to show",
@@ -88,7 +88,7 @@
 
   "languages": {
     "h": "Mix your languages.",
-    "p": "Choose the ones you speak, and Zoria finds the language of each part by itself: 99 of them on iPhone, more than twenty on Mac. On iPhone, any recording can become English.",
+    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 on iPhone and more than twenty on Mac. On iPhone, any recording can become English.",
     "tabs": ["As spoken", "In English"],
     "group": "Show the note",
     "lines": [
@@ -102,7 +102,7 @@
     "h": "Now turn off / the internet.",
     "switch": "Airplane mode",
     "same": "Nothing changed.",
-    "p": "The speech model runs on your iPhone and on your Mac, so there is no server to lose. No account, no analytics, no tracking.",
+    "p": "The speech model runs on your iPhone and on your Mac, not on a server. No account, no analytics, no tracking.",
     "note": "Grandma's *plum* cake. _Two hundred grams of_ *flour,* _one hundred of_ butter, _eighty of_ sugar, _two_ *eggs,* _and a kilo of_ *plums,* _the_ small blue _ones._ Forty *minutes* _at a hundred and eighty_ degrees. _And_ *cinnamon* _only at the_ *end.*"
   },
 
@@ -119,8 +119,7 @@
   },
 
   "closing": {
-    "h": "Go on, say it.",
-    "sun": "Let the sun ring",
+    "h": "Go on, / say it.",
     "p": "For iPhone with iOS 26, and for Mac with Apple silicon and macOS 26. The Mac app is in English."
   },
 
