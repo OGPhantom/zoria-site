@@ -292,7 +292,8 @@ button.turn.them { left: var(--edge); }
 /* ----------------------------------------------------------------------------------------------- 9. closing */
 .closing .field { --d: min(74vw, 640px, 84svh); min-height: calc(var(--d) + 104px); }
 .risen { position: absolute; left: 50%; bottom: 64px; display: grid; align-content: center; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%; background: var(--live); text-align: center; font-size: calc(var(--d) * .2); line-height: .94; }
-.risen { padding-bottom: calc(var(--d) * .12); }
+.risen a { display: grid; align-content: center; box-sizing: border-box; width: var(--d); height: var(--d); padding-bottom: calc(var(--d) * .12); border-radius: 50%; color: inherit; text-decoration: none; }
+.risen { transition: translate .2s cubic-bezier(.2,.9,.25,1); } .risen:has(a:active) { translate: 0 8px; }
 .closing .at { left: 50%; } .closing .bars.right { left: 9px; } .closing .bars.left { left: -3px; }
 .closing .under { grid-template-columns: 1fr; justify-items: center; row-gap: 28px; padding-block: 48px 88px; }
 .closing .plate { grid-area: auto; } .closing .lead { max-width: 30em; text-align: center; }

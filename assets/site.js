@@ -270,5 +270,7 @@
   (() => {
     const ch = $(".closing"), sun = $(".risen", ch), svgs = $$(".at > .bars", ch).map(s => [s, heights(s)]);
     arrive(ch, () => { riseUp(sun, sun.offsetHeight * .9); loop(t => { svgs.forEach(([s, h]) => draw(s, h.length, i => h[i] * out(clamp((t - 200 - i * 9) / 500, 0, 1)))); return t < 2200; }); }, .4);
+    // "Say it": back to the sun that is pressed.
+    $("a", sun).addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); $(".hero .sun").focus({ preventScroll: true }); });
   })();
 })();

@@ -329,7 +329,7 @@ def closing(T):
     h, _ = voice(T["airplane"]["note"])
     return f"""
 <section class="ch closing" id="closing">
-  <div class="field butter"><h2 class="risen">{broken(t["h"])}</h2>
+  <div class="field butter"><h2 class="risen"><a href="#hero">{broken(t["h"])}</a></h2>
     <div class="at">{bars(h[:130], 170, "right", start=0)}{bars(h[:130], 170, "left", start=0)}</div>
   </div>
   <div class="wrap under">{plate(T)}<p class="lead">{esc(t["p"])}</p></div>
