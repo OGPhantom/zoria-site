@@ -94,7 +94,7 @@
 
   "languages": {
     "h": "Mix your languages.",
-    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and 23 on Mac. On iPhone, any recording can be translated into English. If you mix Spanish and Catalan there, get the larger model.",
+    "p": "Choose the ones you speak, and Zoria hears which is which. It knows 99 languages on iPhone and 23 on Mac. On iPhone, any recording can be translated into English.",
     "tabs": ["As spoken", "In English"],
     "group": "Show the note",
     "lines": [
