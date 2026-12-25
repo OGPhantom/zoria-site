@@ -119,7 +119,7 @@
       ["Und alte Aufnahmen?", "Auf dem iPhone importieren, auf dem Mac ins Fenster ziehen: Audio und Video."],
       ["Wie bekomme ich den Text heraus?", "Teilen oder als reinen Text exportieren. Der Mac schreibt auch Markdown und SRT-Untertitel."],
       ["Welche iPhones können umschreiben?", "iPhone 15 Pro, 15 Pro Max und jedes iPhone 16 oder neuer. Auf Russisch, Ukrainisch und Polnisch geht es noch nicht."],
-      ["Lädt es etwas herunter?", "Die Mac-App ja, und sie fragt vorher: ein Sprachmodell für Anrufe, 3,1 GB, und eins fürs Diktat, 1,6 GB. Die iPhone-App läuft sofort, ein größeres Modell ist optional."],
+      ["Lädt es etwas herunter?", "Die Mac-App ja, und sie fragt vorher: ein Sprachmodell für Anrufe, 3,1 GB, und eins fürs Diktat, 0,5 GB. Die iPhone-App läuft sofort, ein größeres Modell ist optional."],
       ["Liest die Mac-App mit?", "Sie merkt, dass eine andere Taste gedrückt wurde, und speichert nichts von dem, was du tippst. Das Diktat ist aus, bis du es einschaltest."]
     ]
   },

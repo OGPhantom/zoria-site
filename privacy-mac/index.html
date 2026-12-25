@@ -18,7 +18,7 @@
 <p><em>Effective 23 December 2026 · applies to Zoria 1.0 for macOS</em></p>
 <p>Zoria for Mac records calls, voice notes and dictation and turns them into text on your Mac. Nothing you say or type leaves it. The iPhone app has <a href="../privacy/">its own policy</a>.</p>
 <h2>In short</h2>
-<ul><li>Zoria collects no data. There is no account, no analytics, no advertising and no tracking. The App Store privacy label is <strong>Data Not Collected</strong>.</li><li>Recordings and transcripts are files on your Mac, in Zoria's own folder.</li><li>Speech recognition runs on the Mac with the Whisper model.</li><li>The only network request is the download of a speech model. Zoria asks before it starts and shows the size.</li></ul>
+<ul><li>Zoria collects no data. There is no account, no analytics, no advertising and no tracking. The App Store privacy label is <strong>Data Not Collected</strong>.</li><li>Recordings and transcripts are files on your Mac, in Zoria's own folder.</li><li>Speech recognition runs on the Mac: Whisper reads recordings, and Parakeet reads what you dictate into other apps.</li><li>The only network request is the download of a speech model. Zoria asks before it starts and shows the size.</li></ul>
 <h2>What stays on your Mac</h2>
 <p><strong>Calls.</strong> When you press Record call, Zoria records two tracks: your microphone, and the sound your Mac plays. The second track holds everything the Mac plays during the call, not only the call itself. No picture of the screen is taken.</p>
 <p><strong>Voice notes and imported files.</strong> Notes you dictate and files you import are stored next to the calls. The original of an imported file is not changed.</p>
@@ -30,7 +30,7 @@
 <h2>What Zoria does not do</h2>
 <ul><li>It does not require or offer an account.</li><li>It does not collect usage statistics, crash reports or identifiers, and it contains no third-party analytics or advertising SDK.</li><li>It does not record what you type or read other apps' windows.</li><li>It does not share or sell any data, because it has none.</li></ul>
 <h2>The model download</h2>
-<p>Zoria uses two speech models by default: Large v3 for calls (3.1 GB) and Large v3 Turbo for dictation (1.6 GB). The files are fetched over HTTPS from Hugging Face (huggingface.co), where the WhisperKit models are hosted. Like any download, that request reveals your IP address to their servers; nothing about you or your recordings is sent, and Hugging Face's own privacy policy applies to the request. After the download Zoria works without a connection.</p>
+<p>Zoria uses two speech models by default: Large v3 for recordings (3.1 GB) and Parakeet v3 for Dictate anywhere (0.5 GB). For a language that Parakeet does not know, Large v3 Turbo (1.6 GB) or Large v3 reads the dictation. The files are fetched over HTTPS from Hugging Face (huggingface.co), where the models are hosted. Like any download, that request reveals your IP address to their servers; nothing about you or your recordings is sent, and Hugging Face's own privacy policy applies to the request. After the download Zoria works without a connection.</p>
 <h2>Permissions</h2>
 <p><strong>Microphone.</strong> Needed to record your voice.</p>
 <p><strong>System audio recording.</strong> Needed to record the other side of a call. macOS asks the first time you record one.</p>
