@@ -55,7 +55,7 @@
   "dictate": {
     "h": "Taste halten / und reden.",
     "p": "Halte auf dem Mac die rechte Command-Taste gedrückt, sprich, lass los. Der Text steht in der App, in der du gerade bist.",
-    "key": "command", "hold": "Halten", "keep": "Weiter halten", "go": "Loslassen", "listening": "Listening",
+    "key": "command", "hold": "Halten", "keep": "Weiter halten", "go": "Loslassen",
     "keyLabel": "Halten, um ein Beispiel zu diktieren",
     "samples": [
       { "app": "Nachricht", "to": "An: Mia", "said": "_Ich komme_ *zehn* Minuten *später.* _Kannst du_ mir _was zum_ *Mittag* _bestellen?_", "typed": "Ich komme zehn Minuten später. Kannst du mir was zum Mittag bestellen?" },

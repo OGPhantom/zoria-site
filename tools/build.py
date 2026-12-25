@@ -241,7 +241,7 @@ def dictate(T):
     t = T["dictate"]
     said = "".join(f'<p class="raw{" on" if i == 0 else ""}">{timed(s["said"])}</p>' for i, s in enumerate(t["samples"]))
     typed = "".join(f'<div class="doc{" on" if i == 0 else ""}"><p class="app">{esc(s["app"])}</p><p class="to">{esc(s["to"])}</p>'
-                    f'<p class="written"><span class="ty">{esc(s["typed"])}</span><i class="caret"></i></p></div>' for i, s in enumerate(t["samples"]))
+                    f'<p class="written"><span class="by" aria-hidden="true">{SUN}</span><span class="ty">{esc(s["typed"])}</span><i class="caret"></i></p></div>' for i, s in enumerate(t["samples"]))
     data = json.dumps([voice(s["said"])[0] for s in t["samples"]], separators=(",", ":"))
     return f"""
 <section class="ch dictate" id="dictate" data-voices='{data}'>
@@ -249,8 +249,7 @@ def dictate(T):
     <h2>{broken(t["h"])}</h2>
     <div class="raws">{said}</div>
     <div class="desk">{bars(list(reversed(voice(t["samples"][0]["said"])[0])), 150, "left")}
-      <button type="button" class="key" aria-label="{attr(t["keyLabel"])}">{COMMAND}<span class="cue" data-hold="{attr(t["hold"])}" data-keep="{attr(t["keep"])}" data-go="{attr(t["go"])}">{esc(t["hold"])}</span><b>{esc(t["key"])}</b></button>
-      <div class="pill" aria-hidden="true">{SUN}<b>{esc(t["listening"])}</b><span class="lv">{"<i></i>" * 9}</span></div></div>
+      <button type="button" class="key" aria-label="{attr(t["keyLabel"])}">{COMMAND}<span class="cue" data-hold="{attr(t["hold"])}" data-keep="{attr(t["keep"])}" data-go="{attr(t["go"])}">{esc(t["hold"])}</span><b>{esc(t["key"])}</b></button></div>
   </div></div>
   <div class="wrap under">
     <p class="lead">{esc(t["p"])}</p>

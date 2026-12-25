@@ -167,12 +167,12 @@
 
   /* ------------------------------------------------------- 4. dictate: hold the key, talk, let go, and it is typed */
   (() => {
-    const ch = $(".dictate"), key = $(".key", ch), cue = $(".cue", ch), svg = $(".bars", ch), raws = $$(".raw", ch), docs = $$(".doc", ch), levels = $$(".lv i", ch);
+    const ch = $(".dictate"), key = $(".key", ch), cue = $(".cue", ch), svg = $(".bars", ch), raws = $$(".raw", ch), docs = $$(".doc", ch);
     const voices = JSON.parse(ch.dataset.voices); let cur = 0, n = 0, t0 = 0, holding = false, auto = false, halt = () => {}, seen = false;
     const room = () => Math.ceil((svg.getBoundingClientRect().left) / (PITCH * (small.matches ? .5 : 1))) + 1;
     const show = (v, x) => { const w = Math.floor(x), p = x - w; draw(svg, Math.min(room(), w), i => (v[w - 1 - i] ?? 4) * (i === 0 ? p : 1), p - .5); };
     const rest = () => { const v = voices[cur], c = room(); draw(svg, c, i => v[(v.length * 9 - 1 - i) % v.length]); };
-    function say(x) { $$(".t", raws[cur]).forEach(t => t.classList.toggle("on", +t.dataset.b <= x)); levels.forEach((l, i) => l.style.transform = `scaleY(${clamp((voices[cur][Math.floor(x) - i] ?? 8) / 100, .22, 1)})`); }
+    function say(x) { $$(".t", raws[cur]).forEach(t => t.classList.toggle("on", +t.dataset.b <= x)); ch.style.setProperty("--voice", clamp((voices[cur][Math.floor(x)] ?? 5) / 100 - .05, 0, 1)); } // the sun behind the caret, as in the app
     const letGo = () => { cue.classList.remove("wait"); cue.textContent = cue.dataset.go; };
     function hold(self) {
       if (holding) return; holding = true; auto = self; t0 = performance.now(); halt();
