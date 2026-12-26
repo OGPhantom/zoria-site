@@ -211,11 +211,11 @@ mark { color: inherit; background: var(--wash); padding: 0 .14em; margin: 0 -.06
 .doc { grid-area: 1 / 1; visibility: hidden; } .doc.on { visibility: visible; }
 .doc .app { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 16px; font-weight: 700; }
 .doc .to { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--divider); font-size: 16px; color: var(--soft); }
-/* The app's sun of a dictation: behind the caret, on its horizon, as large as the voice. It is gone before the words come. */
+/* The app's sun of a dictation: behind the caret, as large as the voice, with its light around it. It is gone before the words come. */
 .by { position: relative; display: inline-block; width: 0; height: 0; }
-.by::before { content: ""; position: absolute; left: .4em; bottom: -.15em; width: 2.15em; height: .15em; border-radius: .08em; background: var(--ink); transform: scaleX(0); transition: transform 160ms var(--rise); }
-.by .half { --sun: .85em; position: absolute; left: 1.05em; bottom: 0; transform: scale(0); transform-origin: 50% 100%; transition: transform 100ms linear; }
-.holding .by::before { transform: none; } .holding .by .half { transform: scale(calc(1 + .73 * var(--voice, 0))); }
+.by::before { content: ""; position: absolute; left: .8em; bottom: 0; width: 1.35em; height: .675em; border-radius: 9em 9em 0 0; background: var(--live); opacity: .24; transform: scale(0); transform-origin: 50% 100%; transition: transform 200ms linear; }
+.by .half { --sun: .85em; position: absolute; left: 1.05em; bottom: 0; transform: scale(0); transform-origin: 50% 100%; transition: transform 140ms linear; }
+.holding .by::before { transform: scale(calc(.65 + .95 * var(--voice, 0))); } .holding .by .half { transform: scale(calc(1 + .73 * var(--voice, 0))); }
 
 /* ------------------------------------------------------------------------------------------------- 5. calls */
 .calls { --below: 226px; --me: 218px; --them: 158px; --shift: var(--edge); --off: 7.5px; } /* the pole of a flag stands between two bars */
