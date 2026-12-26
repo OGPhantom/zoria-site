@@ -5,7 +5,7 @@
     "description": "Voice notes, calls and dictation, written down on your iPhone and Mac. Nothing you say is uploaded."
   },
   "header": { "home": "Zoria, home", "privacy": "Privacy", "support": "Support", "language": "Language" },
-  "store": { "soon": "Coming soon", "where": "App Store, iPhone and Mac", "badge": "Download on the App Store" },
+  "store": { "soon": "Coming soon", "where": "App Store, iPhone and Mac", "mac": "Download for Mac", "badge": "Download on the App Store" },
 
   "hero": {
     "h": "Say it / and it's written.",

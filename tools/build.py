@@ -18,6 +18,8 @@ SITE = pathlib.Path(__file__).resolve().parent.parent
 DOCS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / "WhisperNotes/docs"
 STORE = "https://apps.apple.com/app/id6840309621"
 HOME = "https://ogphantom.github.io/zoria-site/"
+# The Mac app as a download (WhisperNotes D51), made by WhisperNotes/Scripts/release-mac-site.sh; each version is a release of this repository.
+MAC = "https://github.com/OGPhantom/zoria-site/releases/latest/download/Zoria.dmg"
 LANGS = {"en": "English", "ru": "Русский", "uk": "Українська", "de": "Deutsch"}
 OUT = False  # True once Zoria is on sale: Apple's own badge and credit line take the place of the "Coming soon" plate.
 PITCH = 12   # px from one bar to the next, as in assets/site.js
@@ -111,7 +113,7 @@ def plate(T):
     if OUT:
         return (f'<a class="plate out" href="{STORE}"><img src="{up}img/download-badge.svg" alt="{attr(s["badge"])}" width="176" height="60"></a>')
     return (f'<div class="plate"><img src="{up}img/icon-180.png" alt="" width="76" height="76">'
-            f'<p><b>{esc(s["soon"])}</b><span>{esc(s["where"])}</span></p></div>')
+            f'<p><b>{esc(s["soon"])}</b><span>{esc(s["where"])}</span><a href="{MAC}">{esc(s["mac"])}</a></p></div>')
 
 
 SUN = '<span class="half"></span>'

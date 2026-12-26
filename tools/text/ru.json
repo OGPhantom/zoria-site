@@ -5,7 +5,7 @@
     "description": "Голосовые заметки, звонки и диктовка становятся текстом на iPhone и Mac. Ничего из сказанного не уходит в сеть."
   },
   "header": { "home": "Zoria, на главную", "privacy": "Приватность", "support": "Помощь", "language": "Язык" },
-  "store": { "soon": "Скоро", "where": "App Store, iPhone и Mac", "badge": "Загрузите в App Store" },
+  "store": { "soon": "Скоро", "where": "App Store, iPhone и Mac", "mac": "Скачать для Mac", "badge": "Загрузите в App Store" },
 
   "hero": {
     "h": "Сказано. / Записано.",

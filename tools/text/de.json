@@ -5,7 +5,7 @@
     "description": "Sprachnotizen, Anrufe und Diktate werden auf iPhone und Mac zu Text. Nichts, was du sagst, wird hochgeladen."
   },
   "header": { "home": "Zoria, zur Startseite", "privacy": "Datenschutz", "support": "Support", "language": "Sprache" },
-  "store": { "soon": "Bald verfügbar", "where": "App Store, iPhone und Mac", "badge": "Laden im App Store" },
+  "store": { "soon": "Bald verfügbar", "where": "App Store, iPhone und Mac", "mac": "Für den Mac laden", "badge": "Laden im App Store" },
 
   "hero": {
     "h": "Gesagt. / Geschrieben.",

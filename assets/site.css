@@ -128,6 +128,7 @@ h1 span, h2 span { display: block; }
 .plate img { flex: none; border-radius: 18px; } .plate.out img { border-radius: 0; }
 .plate p { display: grid; gap: 4px; }
 .plate b { font: 800 28px/1 var(--display); letter-spacing: -.02em; } .plate span { font-size: 16px; line-height: 1.3; }
+.plate a { justify-self: start; margin-bottom: -14px; padding: 8px 0 14px; font-size: 16px; line-height: 1.4; font-weight: 700; text-decoration: 2px solid underline; text-underline-offset: 6px; }
 
 /* -------------------------------------------------------------------------------------------------- 2. find */
 .find .field { min-height: calc(var(--field) + 24px); }

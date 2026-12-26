@@ -5,7 +5,7 @@
     "description": "Голосові нотатки, дзвінки й диктування стають текстом на iPhone та Mac. Нічого зі сказаного не йде в мережу."
   },
   "header": { "home": "Zoria, на головну", "privacy": "Приватність", "support": "Підтримка", "language": "Мова" },
-  "store": { "soon": "Незабаром", "where": "App Store, iPhone і Mac", "badge": "Завантажити в App Store" },
+  "store": { "soon": "Незабаром", "where": "App Store, iPhone і Mac", "mac": "Завантажити для Mac", "badge": "Завантажити в App Store" },
 
   "hero": {
     "h": "Сказано. / Записано.",
